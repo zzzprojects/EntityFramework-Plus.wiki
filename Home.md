@@ -21,7 +21,7 @@ Query
 
 Auditing _(under development)_
 
-[query_cache]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Cache
-[query_delayed]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Delayed
-[query_filter]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Filter
-[query_future]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Future
+[query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Cache
+[query_delayed]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Delayed
+[query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Filter
+[query_future]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Future
