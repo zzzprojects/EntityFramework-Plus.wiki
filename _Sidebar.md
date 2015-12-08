@@ -11,8 +11,13 @@ Query
 
 - Query Batch Operations _(under development)_
 - [Query Cache][query_cache]
-- Query Future _(under development)_
+- [Query Delayed][query_delayed]
+- [Query Filter][query_filter]
+- [Query Future][query_future]
 
 Auditing _(under development)_
 
 [query_cache]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Cache
+[query_delayed]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Delayed
+[query_filter]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Filter
+[query_future]: https://github.com/zzzprojects/Entity-Framework-Plus/wiki/Query-Future
