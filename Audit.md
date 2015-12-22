@@ -35,7 +35,7 @@ public class EntityContext : DbContext
    public DbSet<AuditEntryProperty> AuditEntryProperties { get; set; }
 }
 
-AuditManager.DefaultConfiguration.AutoSaveAction = (context, audit) => {
+AuditManager.DefaultConfiguration.AutoSaveAction = (context, audit) =>
     (context as EntityContext).AuditEntries.AddRange(audit.Entries);
 ```
 Want to use your own entity?
@@ -44,4 +44,5 @@ AuditManager.DefaultConfiguration.AutoSaveAction = (context, audit) => {
     // Do whatever you want in your constructor!
     var myCustomEntries = auditEntries.Select(x => new MyCustomEntry(x));
     (context as EntityContext).MyCustomEntries.AddRange(myCustomEntries);
+}
 ```
