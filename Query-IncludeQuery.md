@@ -5,17 +5,11 @@ Entity Framework already support eager loading however the major drawback is you
 ## Features
 - Query items
 
-**Filter Items**
-Allow to filter the item using the Queryable.Where method.
-
-**Query Items**
-Allow to use included item like a query (All Queryable extension method available)
-
 ```csharp
 var ctx = new EntityContext();
 
 // Load only the first 10 comments
-var posts = ctx.Post.Include(x => x.Comments.Where(x => x.Take(10));
+var posts = ctx.Post.IncludeQuery(x => x.Comments.Where(x => x.Take(10));
 ```
 
 ## Limitations
