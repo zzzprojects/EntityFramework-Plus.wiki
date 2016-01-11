@@ -6,7 +6,7 @@ Query
 - [Query Delayed][query_delayed]
 - [Query Filter][query_filter]
 - [Query Future][query_future]
-- [Query Include][query_includequery]
+- [Query IncludeQuery][query_includequery]
 
 [Audit][audit]
 
