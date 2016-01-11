@@ -1,5 +1,3 @@
-_(Soon Available)_
-
 Entity Framework already support eager loading however the major drawback is you cannot control what will be included. There is no way to load only active item or load only the first 10 comments.
 
 ## Features
