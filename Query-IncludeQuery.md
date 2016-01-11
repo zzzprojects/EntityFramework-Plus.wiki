@@ -3,18 +3,10 @@ _(Soon Available)_
 Entity Framework already support eager loading however the major drawback is you cannot control what will be included. There is no way to load only active item or load only the first 10 comments.
 
 ## Features
-- Filter items
 - Query items
 
 **Filter Items**
 Allow to filter the item using the Queryable.Where method.
-
-```csharp
-var ctx = new EntityContext();
-
-// Load only active items
-var orders = ctx.Orders.Include(x => x.Items, item => item.IsActive);
-```
 
 **Query Items**
 Allow to use included item like a query (All Queryable extension method available)
@@ -23,7 +15,7 @@ Allow to use included item like a query (All Queryable extension method availabl
 var ctx = new EntityContext();
 
 // Load only the first 10 comments
-var posts = ctx.Post.Include(x => x.Comments, comments => comments.Take(10));
+var posts = ctx.Post.Include(x => x.Comments.Where(x => x.Take(10));
 ```
 
 ## Limitations
