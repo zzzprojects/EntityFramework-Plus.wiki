@@ -2,6 +2,8 @@
 
 ## Menu
 
+[Downloads][downloads]
+
 BulkSaveChanges _(under development)_
 
 Bulk Operations
