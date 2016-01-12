@@ -12,7 +12,7 @@ Version | NuGet | NuGet Install
 ## EF6 - Standalone Version
 Version | NuGet | NuGet Install
 ------------ | :-------------: | :-------------:
-EF+ Query Delayed | <a href="https://www.nuget.org/packages/Z.EntityFramework.QueryDelayed.Plus.EF6/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/v/Z.EntityFramework.Plus.QueryDelayed.EF6.svg?style=flat-square" /></a> <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryDelayed.EF6/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/dt/Z.EntityFramework.Plus.QueryDelayed.EF6.svg?style=flat-square" /></a> | ```PM> Install-Package Z.EntityFramework.Plus.QueryDelayed.EF6```
+EF+ Query Deferred | <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryDeferred.EF6/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/v/Z.EntityFramework.Plus.QueryDeferred.EF6.svg?style=flat-square" /></a> <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryDeferred.EF6/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/dt/Z.EntityFramework.Plus.QueryDeferred.EF6.svg?style=flat-square" /></a> | ```PM> Install-Package Z.EntityFramework.Plus.QueryDeferred.EF6```
 
 ## EF5 - Standalone Version
 Version | NuGet | NuGet Install
