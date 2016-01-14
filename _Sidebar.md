@@ -5,7 +5,7 @@
 Query
 
 - [Query Cache][query_cache]
-- [Query Delayed][query_delayed]
+- [Query Deferred][query_deferred]
 - [Query Filter][query_filter]
 - [Query Future][query_future]
 - [Query IncludeQuery][query_includequery]
@@ -13,8 +13,8 @@ Query
 [Audit][audit]
 
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
-[query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Cache
-[query_delayed]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Delayed
+[query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Cache-%7C-Entity-Framework-Second-Level-Caching
+[query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
 [query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Filter
 [query_future]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-Future
 [query_includequery]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-IncludeQuery
