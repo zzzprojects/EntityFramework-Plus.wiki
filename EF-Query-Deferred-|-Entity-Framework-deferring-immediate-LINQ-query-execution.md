@@ -123,3 +123,8 @@ As we saw, **EF+ Query Deferred** brings considerable advantages to other librar
 Need help getting started? info@zzzprojects.com
 
 We welcome all comments, ideas and suggestions to improve our library.
+
+
+
+<a href="https://twitter.com/home?status=Check%20out%20the%20article%20EF%2B%20Query%20Delayed%20on%20%23github!%0Ahttps%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Deferred-%257C-Entity-Framework-deferring-immediate-LINQ-query-execution" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_twitter.png" alt="Twitter Share"></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Deferred-%257C-Entity-Framework-deferring-immediate-LINQ-query-execution" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_facebook.png" alt="Facebook Share"></a>
