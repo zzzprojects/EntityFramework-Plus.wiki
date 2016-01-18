@@ -108,13 +108,12 @@ When a deferred method is used, the query expression is created exactly like a n
 The QueryDeferred instance has methods to either execute the expression from the query provider or let a third party library use the object query.
 
 ## Limitations
-- Entity Framework 7:
-   - **DO NOT** support Query Deferred (May be available when EF7 will be more stable)
+- None
 
 ## Requirements
 - EF+ Query Deferred: Full version or Standalone version
 - Database Provider: All supported
-- Entity Framework Version: EF5, EF6
+- Entity Framework Version: EF5, EF6, EF7
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
