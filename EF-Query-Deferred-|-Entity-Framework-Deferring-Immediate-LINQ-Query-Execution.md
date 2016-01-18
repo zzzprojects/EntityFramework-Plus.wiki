@@ -108,7 +108,7 @@ When a deferred method is used, the query expression is created exactly like a n
 The QueryDeferred instance has methods to either execute the expression from the query provider or let a third party library use the object query.
 
 ## Limitations
-- None
+None
 
 ## Requirements
 - EF+ Query Deferred: Full version or Standalone version
