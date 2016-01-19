@@ -12,6 +12,7 @@ Support: EntityFramework.MicrosoftSqlServer 7.0.0-rc1
 Version | NuGet
 :------------ | :-------------
 EF+ Query Cache | <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryCache.EF7/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/v/Z.EntityFramework.Plus.QueryCache.EF7.svg?style=flat-square" /></a> <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryCache.EF7/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/dt/Z.EntityFramework.Plus.QueryCache.EF7.svg?style=flat-square" /></a> <br /> ```PM> Install-Package Z.EntityFramework.Plus.QueryCache.EF7```
+EF+ Query Deferred | <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryDeferred.EF7/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/v/Z.EntityFramework.Plus.QueryDeferred.EF7.svg?style=flat-square" /></a> <a href="https://www.nuget.org/packages/Z.EntityFramework.Plus.QueryDeferred.EF7/" target="_blank" alt="download nuget"><img src="https://img.shields.io/nuget/dt/Z.EntityFramework.Plus.QueryDeferred.EF7.svg?style=flat-square" /></a> <br /> ```PM> Install-Package Z.EntityFramework.Plus.QueryDeferred.EF7```
 
 ### EF6
 Version | NuGet
