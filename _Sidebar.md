@@ -8,7 +8,8 @@ Query
 - [Query Deferred][query_deferred]
 - [Query Filter][query_filter]
 - [Query Future][query_future]
-- [Query IncludeQuery][query_includequery]
+- [Query IncludeFilter][query_includequery]
+- [Query IncludeOptimized][query_includequery]
 
 [Audit][audit]
 
