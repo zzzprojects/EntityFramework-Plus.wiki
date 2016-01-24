@@ -19,7 +19,8 @@ Query
 - [Query Deferred][query_deferred]
 - [Query Filter][query_filter]
 - [Query Future][query_future]
-- [Query Include][query_includequery]
+- [Query IncludeFilter][query_includefilter]
+- [Query IncludeOptimized][query_includeoptimized]
 
 [Audit][audit]
 
@@ -28,5 +29,6 @@ Query
 [query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
 [query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Filter-%7C-Entity-Framework-Dynamic-Instance-and-Global-Filters
 [query_future]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Future-%7C-Entity-Framework-Combine-and-Execute-Multiple-SQL-Command
-[query_includequery]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Query-IncludeQuery
+[query_includefilter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-IncludeFilter-%7C-Entity-Framework-Include-Related-Entities-using-Where-Filter
+[query_includeoptimized]:https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-IncludeOptimized-%7C-Entity-Framework-Filter-Child-Collections-and-Optimize-Include
 [audit]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Audit
