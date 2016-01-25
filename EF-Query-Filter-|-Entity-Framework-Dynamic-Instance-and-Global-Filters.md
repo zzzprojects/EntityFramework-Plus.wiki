@@ -142,7 +142,7 @@ Filters are very flexible, you can enable and disable them at any time and only 
 var ctx = new EntitiesContext();
 
 // CREATE filter by interface
-ctx.Filter<IAnimal>(MyEnum.EnumValue, x => x.IsDomestic)
+ctx.Filter<IAnimal>(MyEnum.EnumValue, q => q.Where(x => x.IsDomestic))
 
 // DISABLE filter only for class inheriting from BaseDog
 ctx.Filter<BaseDog>(MyEnum.EnumValue).Disable();
@@ -223,10 +223,10 @@ _In this example, the application is a tenant. The customer can only see invoice
 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
-ctx.Filter<IApplication>(x => x.ApplicationID == myApplicationID);
+ctx.Filter<IApplication>(q => q.Where(x => x.ApplicationID == myApplicationID));
 
 // SELECT * FROM Invoice WHERE ApplicationID = 9 and CustomerID= 6
-var list = ctx.Invoices.Where(x => x.CustomerID = myCustomerID ).ToList();
+var list = ctx.Invoices.Where(q => q.Where(x => x.CustomerID = myCustomerID)).ToList();
 ```
 
 #### Object State
