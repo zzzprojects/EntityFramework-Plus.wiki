@@ -29,7 +29,7 @@ In almost every application, there are some tables which contains inactive or so
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-ctx.Filter<Post>(x => !x.IsSoftDeleted);
+ctx.Filter<Post>(q => q.Where(x => !x.IsSoftDeleted));
 
 // SELECT * FROM Post WHERE IsSoftDeleted = false
 var list = ctx.Posts.ToList();
@@ -54,7 +54,7 @@ var list = ctx.Posts.ToList();
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-ctx.Filter<Post>(MyEnum.EnumValue, x => !x.IsSoftDeleted).Disable();
+ctx.Filter<Post>(MyEnum.EnumValue, q => q.Where(x => !x.IsSoftDeleted)).Disable();
 
 // SELECT * FROM Post WHERE IsSoftDeleted = false
 var list = ctx.Posts.Filter(MyEnum.EnumValue).ToList();
@@ -69,7 +69,7 @@ Global filter is normally preferred in most scenario over instance filter since 
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
-QueryFilterManager.Filter<Customer>(x => x.IsActive);
+QueryFilterManager.Filter<Customer>(q => q.Where(x => x.IsActive));
 
 var ctx = new EntitiesContext();
 // TIP: You can also add this line in EntitiesContext constructor instead
@@ -89,7 +89,7 @@ Instance filter applies filters to the current context only. The filtering logic
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-this.Filter<Customer>(x => x.IsActive);
+this.Filter<Customer>(q => q.Where(x => x.IsActive));
 
 // SELECT * FROM Customer WHERE IsActive = true
 var list = ctx.Customers.ToList();
@@ -106,7 +106,7 @@ Query filter applies filters to specific queries only. The filtering logic is ad
 var ctx = new EntitiesContext();
 
 // CREATE a disabled filter
-ctx.Filter<Customer>(MyEnum.EnumValue, x => x.IsActive, false);
+ctx.Filter<Customer>(MyEnum.EnumValue, q => q.Where(x => x.IsActive), false);
 
 // SELECT * FROM Customer WHERE IsActive = true
 var list = ctx.Customers.Filter(MyEnum.EnumValue).ToList();
@@ -121,10 +121,10 @@ Filter can be enabled and disabled by class inheritance and interface.
 var ctx = new EntitiesContext();
 
 // CREATE filter by inheritance
-ctx.Filter<BaseDog>(x => !x.IsDangerous)
+ctx.Filter<BaseDog>(q => q.Where(x => !x.IsDangerous));
 
 // CREATE filter by interface
-ctx.Filter<IAnimal>(x => x.IsDomestic)
+ctx.Filter<IAnimal>(q => q.Where(x => x.IsDomestic));
 
 // SELECT * FROM Cat WHERE IsDomestic = true
 var cats = ctx.Cats.ToList();
@@ -165,7 +165,7 @@ You can bypass all filters by using AsNoFilter method in a query if a special sc
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-this.Filter<Customer>(x => x.IsActive);
+this.Filter<Customer>(q => q.Where(x => x.IsActive));
 
 // SELECT * FROM Customer WHERE IsActive = true
 var list = ctx.Customers.ToList();
@@ -187,7 +187,7 @@ Single category by product
 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
-ctx.Filter<Product>(x => x.CategoryID == myCategoryID);
+ctx.Filter<Product>(q => q.Where(x => x.CategoryID == myCategoryID));
 
 // SELECT * FROM Product WHERE CategoryID = 9
 var list = ctx.Products.ToList();
@@ -238,7 +238,7 @@ _In this example, we display only active category._
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
-ctx.Filter<ISoftDeleted>(x => !x.IsSoftDeleted);
+ctx.Filter<ISoftDeleted>(q => q.Where(x => !x.IsSoftDeleted));
 
 // SELECT * FROM Category WHERE IsSoftDeleted = false
 var list = ctx.Categories.ToList();
@@ -255,7 +255,7 @@ _In this example, some posts are only available by role level._
 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
-ctx.Filter<Post>(x => x.RoleID >= myRoleID);
+ctx.Filter<Post>(x => q => q.Where(x.RoleID >= myRoleID));
 
 // SELECT * FROM Posts WHERE RoleID >= 1
 var list = ctx.Posts.ToList();
