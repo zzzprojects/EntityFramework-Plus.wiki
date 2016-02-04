@@ -63,7 +63,7 @@ public class EntityContext : DbContext
    public DbSet<AuditEntryProperty> AuditEntryProperties { get; set; }
 }
 
-AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
     (context as EntityContext).AuditEntries.AddRange(audit.Entries);
 
 var audit = new Audit();
@@ -83,7 +83,7 @@ public class EntityContext : DbContext
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
     // Use a constructor to create your own custom audit entry
     var customAuditEntries = audit.Entries.Select(x => new CustomAuditEntry(x));
-    (context as EntityContext).MyCustomEntries.AddRange(myCustomEntries);
+    (context as EntityContext).MyCustomEntries.AddRange(myCustomEntries) };
 
 var audit = new Audit();
 audit.CreatedBy = "ZZZ Projects"; // Optional
