@@ -1,0 +1,371 @@
+- <a href="#introduction">Introduction</a>
+- <a href="#features">Features</a>
+   - <a href="#autosave-audit">AutoSave Audit</a>
+   - <a href="#exclude--include-entity">Exclude & Include Entity</a>
+   - <a href="#exclude--include-property">Exclude & Include Property</a>
+   - <a href="#format-value">Format Value</a>
+   - <a href="#ignore-events">Ignore Events</a>
+   - <a href="#property-unchanged">Property Unchanged</a>
+   - <a href="#soft-add--soft-delete">Soft Add & Soft Delete</a>
+- <a href="#audit-auditentry--auditentryproperty">Audit, AuditEntry & AuditEntryProperty</a>
+- <a href="#limitations">Limitations</a>
+- <a href="#requirements">Requirements</a>
+- <a href="#conclusion">Conclusion</a>
+
+## Introduction
+Entity Framework allow to save entities in a database but doesn’t let you easily know which changes has been made to keep by example an history of all modifications and by who in an audit table.
+
+**EF+ Audit** allow to easily track changes, exclude/include entity or property and auto save audit entries in the database.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+var ctx = new EntityContext();
+// ... ctx changes ...
+
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+ctx.SaveChanges(audit);
+
+// Access to all auditing information
+var entries = audit.Entries;
+foreach(var entry in entries)
+{
+    foreach(var property in entry.Properties)
+    {
+    }
+}
+```
+
+## Features
+ - <a href="#autosave-audit">AutoSave Audit</a>
+ - <a href="#exclude--include-entity">Exclude & Include Entity</a>
+ - <a href="#exclude--include-property">Exclude & Include Property</a>
+ - <a href="#format-value">Format Value</a>
+ - <a href="#ignore-events">Ignore Events</a>
+ - <a href="#property-unchanged">Property Unchanged</a>
+ - <a href="#soft-add--soft-delete">Soft Add & Soft Delete</a>
+
+### AutoSave Audit
+
+##### Problem
+You need to automatically save audit entries in the database to keep a history in an audit table.
+
+##### Solution
+If an action for the property **AutoSavePreAction** is set, audit entries will automatically be saved in the database when **SaveChanges** or **SaveChangesAsync** method are called.
+
+_By using EF+ Audit entity_
+```csharp
+public class EntityContext : DbContext
+{
+   // ... context code ...
+   public DbSet<AuditEntry> AuditEntries { get; set; }
+   public DbSet<AuditEntryProperty> AuditEntryProperties { get; set; }
+}
+
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
+    (context as EntityContext).AuditEntries.AddRange(audit.Entries);
+
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+ctx.SaveChanges(audit);
+```
+
+_By using custom entity_
+```csharp
+public class EntityContext : DbContext
+{
+   // ... context code ...
+   public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
+   public DbSet<CustomAuditEntryProperty> CustomAuditEntryProperties { get; set; }
+}
+
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
+    // Use a constructor to create your own custom audit entry
+    var customAuditEntries = audit.Entries.Select(x => new CustomAuditEntry(x));
+    (context as EntityContext).MyCustomEntries.AddRange(myCustomEntries);
+
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+ctx.SaveChanges(audit);
+```
+
+_Saving automatically by overriding SaveChanges & SaveChangesAsync_
+```csharp
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
+   (context as TestContext).AuditEntries.AddRange(audit.Entries);
+	
+public class EntityContext : DbContext
+{
+	// ... context code ...
+	
+	public override int SaveChanges()
+	{
+		var audit = new Audit();
+		audit.PreSaveChanges(this);
+		var rowAffecteds = base.SaveChanges();
+		audit.PostSaveChanges();
+
+		if (audit.Configuration.AutoSavePreAction != null)
+		{
+			audit.Configuration.AutoSavePreAction(this, audit);
+			base.SaveChanges();
+		}
+
+		return rowAffecteds;
+	}
+
+	public override Task<int> SaveChangesAsync()
+	{
+		return SaveChangesAsync(CancellationToken.None);
+	}
+
+	public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+	{
+		var audit = new Audit();
+		audit.PreSaveChanges(this);
+		var rowAffecteds = await base.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+		audit.PostSaveChanges();
+
+		if (audit.Configuration.AutoSavePreAction != null)
+		{
+			audit.Configuration.AutoSavePreAction(this, audit);
+			await base.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+		}
+
+		return rowAffecteds;
+	}
+}
+
+using(var ctx = new EntityContext())
+{
+	// ... code ...
+	ctx.SaveChanges();
+}
+```
+### Exclude & Include Entity
+
+##### Problem
+You need to audit only a subset of your entities and you need to exclude/include by entity type, base class or interface.
+
+##### Solution
+Exclude/Include entity methods:
+- Exclude(predicate) // Exclude entities using a predicate
+- Exclude&lt;T&gt;() // Exclude entities of type “T” or which the type derive from “T”
+- Include(predicate) // Include entities using a predicate
+- Include&lt;T&gt;() // Include entities of type “T” or which the type derive from “T”
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.Exclude(x => true); // Exclude ALL
+AuditManager.DefaultConfiguration.Include<IAuditable>();
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.Exclude(x => true); // Exclude ALL
+audit.Configuration.Include<IAuditable>();
+ctx.SaveChanges(audit);
+```
+
+### Exclude & Include Property
+
+##### Problem
+You need to audit only a subset of your properties and you need to exclude/include properties by name and by entity type, base class or interface.
+
+##### Solution
+Exclude/Include property methods:
+- Exclude() // Exclude all properties for all entities
+- Exclude&lt;T&gt;() // Exclude all properties for entities of type “T” or which the type derive from “T”
+- Exclude&lt;T&gt;(selector) // Exclude all properties from the selector for entities of type “T” or which the type derive from “T”
+- Include() // Include all properties for all entities
+- Include&lt;T&gt;() // Include all properties for entities of type “T” or which the type derive from “T”
+- Include&lt;T&gt;(selector) // Include all properties from the selector for entities of type “T” or which the type derive from “T”
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.ExcludeProperty(); // Exclude ALL
+AuditManager.DefaultConfiguration.IncludeProperty<IAuditable>();
+AuditManager.DefaultConfiguration.ExcludeProperty<IAuditable>(x =>
+   new { x.Property1, x.Property2 }); // Exclude single or many properties
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.ExcludeProperty(); // Exclude ALL
+audit.Configuration.IncludeProperty<IAuditable>();
+audit.Configuration.ExcludeProperty<IAuditable>(x =>
+   new { x.Property1, x.Property2 }); // Exclude single or many properties
+ctx.SaveChanges(audit);
+```
+
+### Format Value
+
+##### Problem
+You need to format a value with a different string representation by example adding dollar sign to money value.
+
+##### Solution
+Format value method:
+- Format&lt;T&gt;(selector, formatter)
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.Format<OrderItem>(x => x.Price, 
+                                                    x => x.ToString("$#.00"));
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.Format<OrderItem>(x => x.Price,
+                                      x => x.ToString("$#.00"));
+ctx.SaveChanges(audit);
+```
+
+### Ignore Events
+
+##### Problem
+You need to ignore relationship or a subset of all available events.
+
+##### Solution
+Ignore event properties:
+- IgnoreEntityAdded
+- IgnoreEntityDeleted
+- IgnoreEntityModified
+- IgnoreEntitySoftAdded
+- IgnoreEntitySoftDeleted
+- IgnoreRelationshipAdded
+- IgnoreRelationshipDeleted
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.IgnoreRelationshipAdded = true;
+AuditManager.DefaultConfiguration.IgnoreRelationshipDeleted = true;
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.IgnoreRelationshipAdded = true;
+audit.Configuration.IgnoreRelationshipDeleted = true;
+ctx.SaveChanges(audit);
+```
+
+### Property Unchanged
+##### Problem
+You need to keep track of all changed but also unchanged properties
+
+##### Solution
+You can choose to ignore or not property unchanged with **IgnorePropertyUnchanged**.
+
+By default, property unchanged are ignored unless it’s part of the primary key.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.IgnorePropertyUnchanged = false;
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.IgnorePropertyUnchanged = false;
+ctx.SaveChanges(audit);
+```
+
+### Soft Add & Soft Delete
+
+##### Problem
+You need to keep an audit when a soft add/restore or a soft delete event happen.
+
+##### Solution
+Soft Add & Soft Delete methods:
+- SoftAdded(predicate)
+- SoftDeleted(predicate)
+
+When an entity satisfy the predicate, the audit entry state will be changed from “EntityModified” to either “EntitySoftAdded” or “EntitySoftDeleted”.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration.SoftDeleted<ISoftDelete>(x => x.IsDeleted);
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.SoftDeleted<ISoftDelete>(x => x.IsDeleted);
+ctx.SaveChanges(audit);
+```
+
+## Audit, AuditEntry & AuditEntryProperty
+AuditEntry and AuditEntryProperty can be added in your context to automatically save audit entries using the **AutoSavePreAction** property. Only mapped properties are mapped to your database.
+
+**Audit**
+- Properties
+   - Configuration
+   - CreatedBy
+   - Entries
+ - Methods
+   - PostSaveChanges()
+   - PreSaveChanges()
+
+**AuditEntry**
+ - Properties (Mapped)
+   - AuditEntryID
+   - EntitySetName
+   - EntityTypeName
+   - State
+   - StateName
+   - CreatedBy
+   - CreatedDate
+ - Properties (Not Mapped)
+   - ObjectStateEntry
+   - Parent
+   - Properties
+   - State
+
+**AuditEntryProperty**
+ - Properties (Mapped)
+   - AuditEntryPropertyID
+   - AuditEntryID
+   - RelationName
+   - PropertyName
+   - NewValueFormatted (Mapped to NewValue)
+   - OldValueFormatted (Mapped to OldValue)
+ - Properties (Not Mapped)
+   - NewValue
+   - OldValue
+   - Parent
+
+Source Files:
+ - [Audit.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/Audit.cs)
+ - [AuditEntry.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/AuditEntry.cs)
+ - [AuditEntryProperty.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/AuditEntryProperty.cs)
+
+## Limitations
+- Entity Framework 7:
+   - **DO NOT** support relationship
+   - **DO NOT** populate EntitySetName value
+
+## Requirements
+- EF+ Audit: Full version or Standalone version
+- Database Provider: All supported
+- Entity Framework Version: EF5, EF6, EF7
+- Minimum Framework Version: .NET Framework 4
+
+## Conclusion
+Auditing in Entity Framework cannot be made simpler, there is always some entity in an application which an audit table can be crucial to keep track of what’s happening and you have now access to an easy to use library for these situations.
+
+Need help getting started? info@zzzprojects.com
+
+We welcome all comments, ideas and suggestions to improve our library.
+
+<a href="https://twitter.com/home?status=Check%20out%20the%20article%20EF%2B%20Query%20Cache!%0Ahttps%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching%0A%23entityframework%20%23ef5%20%23ef6%20%23ef7" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_twitter.png" alt="Twitter Share"></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_facebook.png" alt="Facebook Share"></a>
