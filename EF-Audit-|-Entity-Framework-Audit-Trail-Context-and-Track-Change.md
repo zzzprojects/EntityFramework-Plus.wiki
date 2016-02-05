@@ -82,7 +82,8 @@ public class EntityContext : DbContext
    protected override void OnModelCreating(DbModelBuilder modelBuilder)
    {
       // ... code ...
-      modelBuilder.Entity<AuditEntry>().HasMany(x => x.Properties).WithRequired(x => x.Parent);
+      modelBuilder.Entity<AuditEntry>().HasMany(x => x.Properties)
+                                       .WithRequired(x => x.Parent);
    }
 }
 
