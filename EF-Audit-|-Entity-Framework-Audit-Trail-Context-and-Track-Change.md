@@ -148,8 +148,7 @@ _SQL Script (for Database First)_
 ```sql
 CREATE TABLE [dbo].[AuditEntries]
     (
-      [AuditEntryID] [INT] IDENTITY(1, 1)
-                           NOT NULL ,
+      [AuditEntryID] [INT] IDENTITY(1, 1) NOT NULL ,
       [EntitySetName] [NVARCHAR](255) NULL ,
       [EntityTypeName] [NVARCHAR](255) NULL ,
       [State] [INT] NOT NULL ,
@@ -164,8 +163,7 @@ GO
 
 CREATE TABLE [dbo].[AuditEntryProperties]
     (
-      [AuditEntryPropertyID] [INT] IDENTITY(1, 1)
-                                   NOT NULL ,
+      [AuditEntryPropertyID] [INT] IDENTITY(1, 1) NOT NULL ,
       [AuditEntryID] [INT] NOT NULL ,
       [RelationName] [NVARCHAR](255) NULL ,
       [PropertyName] [NVARCHAR](255) NULL ,
