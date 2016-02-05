@@ -174,7 +174,7 @@ CREATE TABLE [dbo].[AuditEntryProperties]
       CONSTRAINT [PK_dbo.AuditEntryProperties] PRIMARY KEY CLUSTERED
         ( [AuditEntryPropertyID] ASC ) ON [PRIMARY]
     )
-ON  [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+ON  [PRIMARY]
 ```
 ### Exclude & Include Entity
 
