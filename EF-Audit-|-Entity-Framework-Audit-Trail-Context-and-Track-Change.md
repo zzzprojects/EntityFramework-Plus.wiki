@@ -144,7 +144,7 @@ using(var ctx = new EntityContext())
 }
 ```
 
-SQL Script (for Database First)
+_SQL Script (for Database First)_
 ```sql
 CREATE TABLE [dbo].[AuditEntries]
     (
