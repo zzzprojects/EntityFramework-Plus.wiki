@@ -78,6 +78,12 @@ public class EntityContext : DbContext
    // ... context code ...
    public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
    public DbSet<CustomAuditEntryProperty> CustomAuditEntryProperties { get; set; }
+
+   protected override void OnModelCreating(DbModelBuilder modelBuilder)
+   {
+      // ... code ...
+      modelBuilder.Entity<AuditEntry>().HasMany(x => x.Properties).WithRequired(x => x.Parent);
+   }
 }
 
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
