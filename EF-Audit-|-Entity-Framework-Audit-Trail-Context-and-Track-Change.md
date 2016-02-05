@@ -143,6 +143,39 @@ using(var ctx = new EntityContext())
 	ctx.SaveChanges();
 }
 ```
+
+SQL Script (for Database First)
+```sql
+CREATE TABLE [dbo].[AuditEntries]
+    (
+      [AuditEntryID] [INT] IDENTITY(1, 1)
+                           NOT NULL ,
+      [EntitySetName] [NVARCHAR](255) NULL ,
+      [EntityTypeName] [NVARCHAR](255) NULL ,
+      [State] [INT] NOT NULL ,
+      [StateName] [NVARCHAR](255) NULL ,
+      [CreatedBy] [NVARCHAR](255) NULL ,
+      [CreatedDate] [DATETIME] NOT NULL ,
+      CONSTRAINT [PK_dbo.AuditEntries] PRIMARY KEY CLUSTERED
+        ( [AuditEntryID] ASC ) ON [PRIMARY]
+    )
+
+GO
+
+CREATE TABLE [dbo].[AuditEntryProperties]
+    (
+      [AuditEntryPropertyID] [INT] IDENTITY(1, 1)
+                                   NOT NULL ,
+      [AuditEntryID] [INT] NOT NULL ,
+      [RelationName] [NVARCHAR](255) NULL ,
+      [PropertyName] [NVARCHAR](255) NULL ,
+      [OldValue] [NVARCHAR](MAX) NULL ,
+      [NewValue] [NVARCHAR](MAX) NULL ,
+      CONSTRAINT [PK_dbo.AuditEntryProperties] PRIMARY KEY CLUSTERED
+        ( [AuditEntryPropertyID] ASC ) ON [PRIMARY]
+    )
+ON  [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+```
 ### Exclude & Include Entity
 
 ##### Problem
