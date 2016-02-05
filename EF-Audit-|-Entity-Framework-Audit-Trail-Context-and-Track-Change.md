@@ -146,33 +146,42 @@ using(var ctx = new EntityContext())
 
 _SQL Script (for Database First)_
 ```sql
-CREATE TABLE [dbo].[AuditEntries]
-    (
-      [AuditEntryID] [INT] IDENTITY(1, 1) NOT NULL ,
-      [EntitySetName] [NVARCHAR](255) NULL ,
-      [EntityTypeName] [NVARCHAR](255) NULL ,
-      [State] [INT] NOT NULL ,
-      [StateName] [NVARCHAR](255) NULL ,
-      [CreatedBy] [NVARCHAR](255) NULL ,
-      [CreatedDate] [DATETIME] NOT NULL ,
-      CONSTRAINT [PK_dbo.AuditEntries] PRIMARY KEY CLUSTERED
-        ( [AuditEntryID] ASC ) ON [PRIMARY]
-    )
+CREATE TABLE [dbo].[AuditEntries] (
+    [AuditEntryID] [int] NOT NULL IDENTITY,
+    [EntitySetName] [nvarchar](255),
+    [EntityTypeName] [nvarchar](255),
+    [State] [int] NOT NULL,
+    [StateName] [nvarchar](255),
+    [CreatedBy] [nvarchar](255),
+    [CreatedDate] [datetime] NOT NULL,
+    CONSTRAINT [PK_dbo.AuditEntries] PRIMARY KEY ([AuditEntryID])
+)
 
 GO
 
-CREATE TABLE [dbo].[AuditEntryProperties]
-    (
-      [AuditEntryPropertyID] [INT] IDENTITY(1, 1) NOT NULL ,
-      [AuditEntryID] [INT] NOT NULL ,
-      [RelationName] [NVARCHAR](255) NULL ,
-      [PropertyName] [NVARCHAR](255) NULL ,
-      [OldValue] [NVARCHAR](MAX) NULL ,
-      [NewValue] [NVARCHAR](MAX) NULL ,
-      CONSTRAINT [PK_dbo.AuditEntryProperties] PRIMARY KEY CLUSTERED
-        ( [AuditEntryPropertyID] ASC ) ON [PRIMARY]
-    )
-ON  [PRIMARY]
+CREATE TABLE [dbo].[AuditEntryProperties] (
+    [AuditEntryPropertyID] [int] NOT NULL IDENTITY,
+    [AuditEntryID] [int] NOT NULL,
+    [RelationName] [nvarchar](255),
+    [PropertyName] [nvarchar](255),
+    [OldValue] [nvarchar](max),
+    [NewValue] [nvarchar](max),
+    CONSTRAINT [PK_dbo.AuditEntryProperties] PRIMARY KEY ([AuditEntryPropertyID])
+)
+
+GO
+
+CREATE INDEX [IX_AuditEntryID] ON [dbo].[AuditEntryProperties]([AuditEntryID])
+
+GO
+
+ALTER TABLE [dbo].[AuditEntryProperties] 
+ADD CONSTRAINT [FK_dbo.AuditEntryProperties_dbo.AuditEntries_AuditEntryID] 
+FOREIGN KEY ([AuditEntryID])
+REFERENCES [dbo].[AuditEntries] ([AuditEntryID])
+ON DELETE CASCADE
+
+GO
 ```
 ### Exclude & Include Entity
 
