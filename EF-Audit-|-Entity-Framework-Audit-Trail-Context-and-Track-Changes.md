@@ -328,7 +328,7 @@ ctx.SaveChanges(audit);
 ### Soft Add & Soft Delete
 
 ##### Problem
-You need to keep an audit when a soft add/restore or a soft delete event happen.
+You need to keep an audit when a soft add/restore or a soft delete event happens.
 
 ##### Solution
 Soft Add & Soft Delete methods:
