@@ -10,14 +10,14 @@
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
-Deleting using Entity Framework can be very slow if you need to delete hundreds or thousands of entities. Entities are first loaded in the context before being deleted which is very bad for the performance and then are deleted one by one which make the delete operation even worse.
+Deleting using Entity Framework can be very slow if you need to delete hundreds or thousands of entities. Entities are first loaded in the context before being deleted which is very bad for the performance and then they are deleted one by one which makes the delete operation even worse.
 
-**EF+ Batch Delete** allow to deletes multiples rows in a single database roundtrip and without loading entities in the context.
+**EF+ Batch Delete** deletes multiple rows in a single database roundtrip and without loading entities in the context.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
-// DELETE all users which has been inactive for 2 years
+// DELETE all users inactive for 2 years
 ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Delete();
 
@@ -37,7 +37,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 You need to delete one or millions of records based on a query criteria.
 
 ##### Solution
-The **Delete** IQueryable<T> extension methods allow to delete rows matching the query criteria without loading entities in the context.
+The **Delete** IQueryable<T> extension methods deletes rows matching the query criteria without loading entities in the context.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -45,7 +45,7 @@ The **Delete** IQueryable<T> extension methods allow to delete rows matching the
 // DELETE all users
 ctx.Users.Delete();
 
-// DELETE all users which has been inactive for 2 years
+// DELETE all users inactive for 2 years
 ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Delete();
 ```
@@ -55,7 +55,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 You need to delete millions of records and need to use a batch size to increase performance.
 
 ##### Solution
-The **BatchSize** property allow to set the amount of row to delete in a single batch.
+The **BatchSize** property sets the amount of row to delete in a single batch.
  - Default Value = 4000
 
 ```csharp
@@ -67,10 +67,10 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 
 ### Batch Delay Interval
 ##### Problem
-You need to delete millions of records and need to pause between batches to let other application continuing to perform their CRUD operations.
+You need to delete millions of records but also need to pause between batches to let other applications keep on performing their CRUD operations.
 
 ##### Solution
-The **BatchDelayInterval** property allow to set the amount of time (in milliseconds) to wait before starting the next delete batch.
+The **BatchDelayInterval** property sets the amount of time (in milliseconds) to wait before starting the next delete batch.
  - Default Value = 0
 
 ```csharp
@@ -83,10 +83,10 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 
 ### Executing Interceptor
 ##### Problem
-You need to log the DbCommand information or changes the CommandText, Connection or Transaction before the batch is executed.
+You need to log the DbCommand information or change the CommandText, Connection or Transaction before the batch is executed.
 
 ##### Solution
-The **Executing** property allow to intercept the DbCommand with an action before being executed.
+The **Executing** property intercepts the DbCommand with an action before being executed.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -97,7 +97,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 ```
 
 ## Limitations
-Limitations should all be removed in March 2016.
+Limitations should all be removed by the end of March 2016.
 - **DO NOT** support Complex Type
 - **DO NOT** support Enum
 - **DO NOT** support TPC
@@ -107,12 +107,12 @@ Limitations should all be removed in March 2016.
 
 ## Requirements
 - EF+ Batch Operations: Full version or Standalone version
-- Database Provider: SQL Server, SQL Azure _(More provider will be added in the future)_
+- Database Provider: SQL Server, SQL Azure _(More provider will be added in a close future)_
 - Entity Framework Version: EF5, EF6, EFCore
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
-**EF+ Batch Delete** is the most efficient way to delete records. You drastically improve your application performance by removing the need to retrieve and load entity in your context and by performing a single database roundtrip instead to make one for every record.
+**EF+ Batch Delete** is the most efficient way to delete records. You drastically improve your application performance by removing the need to retrieve and load entities in your context and by performing a single database roundtrip instead of one for every record.
 
 Need help getting started? info@zzzprojects.com
 
