@@ -226,7 +226,7 @@ You need to audit only a subset of your properties and you need to exclude/inclu
 Exclude/Include property methods:
 - Exclude() // Exclude all properties for all entities
 - Exclude&lt;T&gt;() // Exclude all properties for entities of type “T” or derived from  type “T”
-- Exclude&lt;T&gt;(selector) // Exclude all properties from the selector for entities of type “T” entities of type “T” or derived from  type “T”
+- Exclude&lt;T&gt;(selector) // Exclude all properties from the selector for entities of type “T” or derived from  type “T”
 - Include() // Include all properties for all entities
 - Include&lt;T&gt;() // Include all properties for entities of type “T” or derived from  type “T”
 - Include&lt;T&gt;(selector) // Include all properties from the selector for entities of type “T” or derived from  type “T”
