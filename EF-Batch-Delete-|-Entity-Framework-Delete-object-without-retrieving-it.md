@@ -55,7 +55,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 You need to delete millions of records and need to use a batch size to increase performance.
 
 ##### Solution
-The **BatchSize** property sets the amount of row to delete in a single batch.
+The **BatchSize** property sets the amount of rows to delete in a single batch.
  - Default Value = 4000
 
 ```csharp
