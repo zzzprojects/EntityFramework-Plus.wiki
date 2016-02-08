@@ -12,7 +12,7 @@
 ## Introduction
 Updating using Entity Framework can be very slow if you need to update hundreds or thousands of entities with the same expression. Entities are first loaded in the context before being updated which is very bad for the performance and then, they are updated one by one which makes the update operation even worse.
 
-**EF+ Batch Update** updates multiples rows using an expression in a single database roundtrip and without loading entities in the context.
+**EF+ Batch Update** updates multiple rows using an expression in a single database roundtrip and without loading entities in the context.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
