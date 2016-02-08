@@ -10,7 +10,7 @@
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
-Deleting using Entity Framework can be very slow if you need to delete hundreds or thousands of entities. Entities are first loaded in the context before being deleted which is very bad for the performance and then they are deleted one by one which makes the delete operation even worse.
+Deleting using Entity Framework can be very slow if you need to delete hundreds or thousands of entities. Entities are first loaded in the context before being deleted which is very bad for the performance and then, they are deleted one by one which makes the delete operation even worse.
 
 **EF+ Batch Delete** deletes multiple rows in a single database roundtrip and without loading entities in the context.
 
