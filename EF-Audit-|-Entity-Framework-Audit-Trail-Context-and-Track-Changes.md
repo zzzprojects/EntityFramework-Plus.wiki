@@ -13,9 +13,9 @@
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
-Entity Framework allow to save entities in a database but doesn’t let you easily know which changes has been made to keep by example an history of all modifications and by who in an audit table.
+Entity Framework saves entities in a database but doesn’t let you easily track changes, by example, a history of all modifications and their author in an audit table.
 
-**EF+ Audit** allow to easily track changes, exclude/include entity or property and auto save audit entries in the database.
+**EF+ Audit** easily tracks changes, exclude/include entity or property and auto save audit entries in the database.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -52,7 +52,7 @@ foreach(var entry in entries)
 You need to automatically save audit entries in the database to keep a history in an audit table.
 
 ##### Solution
-If an action for the property **AutoSavePreAction** is set, audit entries will automatically be saved in the database when **SaveChanges** or **SaveChangesAsync** method are called.
+If an action for the property **AutoSavePreAction** is set, audit entries will automatically be saved in the database when **SaveChanges** or **SaveChangesAsync** methods are called.
 
 _By using EF+ Audit entity_
 ```csharp
@@ -193,14 +193,14 @@ GO
 ### Exclude & Include Entity
 
 ##### Problem
-You need to audit only a subset of your entities and you need to exclude/include by entity type, base class or interface.
+You need to audit only a subset of your entities and you need to exclude/include by entity types, base class or interface.
 
 ##### Solution
 Exclude/Include entity methods:
 - Exclude(predicate) // Exclude entities using a predicate
-- Exclude&lt;T&gt;() // Exclude entities of type “T” or which the type derive from “T”
+- Exclude&lt;T&gt;() // Exclude entities of type “T” or derived from  type “T”
 - Include(predicate) // Include entities using a predicate
-- Include&lt;T&gt;() // Include entities of type “T” or which the type derive from “T”
+- Include&lt;T&gt;() // Include entities of type “T” or derived from  type “T”
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -225,12 +225,11 @@ You need to audit only a subset of your properties and you need to exclude/inclu
 ##### Solution
 Exclude/Include property methods:
 - Exclude() // Exclude all properties for all entities
-- Exclude&lt;T&gt;() // Exclude all properties for entities of type “T” or which the type derive from “T”
-- Exclude&lt;T&gt;(selector) // Exclude all properties from the selector for entities of type “T” or which the type derive from “T”
+- Exclude&lt;T&gt;() // Exclude all properties for entities of type “T” or derived from  type “T”
+- Exclude&lt;T&gt;(selector) // Exclude all properties from the selector for entities of type “T” entities of type “T” or derived from  type “T”
 - Include() // Include all properties for all entities
-- Include&lt;T&gt;() // Include all properties for entities of type “T” or which the type derive from “T”
-- Include&lt;T&gt;(selector) // Include all properties from the selector for entities of type “T” or which the type derive from “T”
-
+- Include&lt;T&gt;() // Include all properties for entities of type “T” or derived from  type “T”
+- Include&lt;T&gt;(selector) // Include all properties from the selector for entities of type “T” or derived from  type “T”
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
@@ -253,7 +252,7 @@ ctx.SaveChanges(audit);
 ### Format Value
 
 ##### Problem
-You need to format a value with a different string representation by example adding dollar sign to money value.
+You need to format a value with a different string representation by example adding a dollar sign to the money value.
 
 ##### Solution
 Format value method:
@@ -277,7 +276,7 @@ ctx.SaveChanges(audit);
 ### Ignore Events
 
 ##### Problem
-You need to ignore relationship or a subset of all available events.
+You need to ignore a relationship or a subset of all available events.
 
 ##### Solution
 Ignore event properties:
@@ -306,12 +305,12 @@ ctx.SaveChanges(audit);
 
 ### Property Unchanged
 ##### Problem
-You need to keep track of all changed but also unchanged properties
+You need to keep track of all changed and unchanged properties
 
 ##### Solution
 You can choose to ignore or not property unchanged with **IgnorePropertyUnchanged**.
 
-By default, property unchanged are ignored unless it’s part of the primary key.
+By default, properties unchanged are ignored unless it’s part of the primary key.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -336,7 +335,7 @@ Soft Add & Soft Delete methods:
 - SoftAdded(predicate)
 - SoftDeleted(predicate)
 
-When an entity satisfy the predicate, the audit entry state will be changed from “EntityModified” to either “EntitySoftAdded” or “EntitySoftDeleted”.
+When an entity satisfies the predicate, the audit entry state will be changed from “EntityModified” to either “EntitySoftAdded” or “EntitySoftDeleted”.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -408,7 +407,7 @@ Source Files:
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
-Auditing in Entity Framework cannot be made simpler, there is always some entity in an application which an audit table can be crucial to keep track of what’s happening and you have now access to an easy to use library for these situations.
+Auditing in Entity Framework could not be simpler, there are always some entities in an application where an audit table can be crucial to keep track of what’s happening and you now have access to an easy to use library for these situations.
 
 Need help getting started? info@zzzprojects.com
 
