@@ -38,7 +38,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 You need to update one or millions of records based on a query criteria and an expression.
 
 ##### Solution
-The **Update** IQueryable<T> extension methods updates rows matching the query criteria with an expression without loading entities in the context.
+The **Update** IQueryable<T> extension method updates rows matching the query criteria with an expression without loading entities in the context.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
