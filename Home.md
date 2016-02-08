@@ -13,6 +13,10 @@ Bulk Operations
 - Bulk Delete _(under development)_
 - Bulk Merge _(under development)_
 
+Batch Operations
+- [Batch Delete][batch_delete]
+- [Batch Update][batch_update]
+
 Query
 
 - [Query Cache][query_cache]
@@ -25,6 +29,8 @@ Query
 [Audit][audit]
 
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
+[batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Delete-object-without-retrieving-it
+[batch_update]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Update-%7C-Entity-Framework-Update-object-without-retrieving-it
 [query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Cache-%7C-Entity-Framework-Second-Level-Caching
 [query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
 [query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Filter-%7C-Entity-Framework-Dynamic-Instance-and-Global-Filters
