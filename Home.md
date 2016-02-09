@@ -4,15 +4,6 @@
 
 [Downloads][downloads]
 
-BulkSaveChanges _(under development)_
-
-Bulk Operations
-
-- Bulk Insert _(under development)_
-- Bulk Update _(under development)_
-- Bulk Delete _(under development)_
-- Bulk Merge _(under development)_
-
 Batch Operations
 - [Batch Delete][batch_delete]
 - [Batch Update][batch_update]
@@ -29,6 +20,13 @@ Query
 [Audit][audit]
 
 [PRO License][pro_license]
+
+**Bulk Operations only available with [Entity Framework Extensions](http://www.zzzprojects.com/products/dotnet-development/entity-framework-extensions/)**
+- Bulk SaveChanges
+- Bulk Insert
+- Bulk Update
+- Bulk Delete
+- Bulk Merge
 
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Delete-object-without-retrieving-it
