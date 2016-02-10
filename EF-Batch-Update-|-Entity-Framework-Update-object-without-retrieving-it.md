@@ -2,8 +2,6 @@
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
    - <a href="#batch-update">Batch Update</a>
-   - <a href="#batch-size">Batch Size</a>
-   - <a href="#batch-delay-interval">Batch Delay Interval</a>
    - <a href="#executing-interceptor">Executing Interceptor</a>
 - <a href="#limitations">Limitations</a>
 - <a href="#requirements">Requirements</a>
@@ -46,39 +44,6 @@ The **Update** IQueryable<T> extension method updates rows matching the query cr
 // UPDATE all users inactive for 2 years
 ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Update(x => new User() { IsSoftDeleted = 1 });
-```
-
-### Batch Size
-##### Problem
-You need to update millions of records using an expression and need to use a batch size to increase performance.
-
-##### Solution
-The **BatchSize** property sets the amount of rows to update in a single batch.
- - Default Value = 4000
-
-```csharp
-// using Z.EntityFramework.Plus; // Don't forget to include this.
-
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
-         .Update(x => new User() { IsSoftDeleted = 1 },
-                 x => x.BatchSize = 1000);
-```
-
-### Batch Delay Interval
-##### Problem
-You need to update millions of records using an expression and need to pause between batches to let other applications perform their CRUD operations.
-
-##### Solution
-The **BatchDelayInterval** property sets the amount of time (in milliseconds) to wait before starting the next update batch.
- - Default Value = 1000
-
-```csharp
-// using Z.EntityFramework.Plus; // Don't forget to include this.
-
-// Pause 2 seconds between every batch
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
-         .Update(x => new User() { IsSoftDeleted = 1 },
-                 x => x.BatchDelayInterval = 2000);
 ```
 
 ### Executing Interceptor
