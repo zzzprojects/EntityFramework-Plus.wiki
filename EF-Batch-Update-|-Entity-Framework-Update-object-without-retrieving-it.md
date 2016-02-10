@@ -28,6 +28,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 
 ## Features
 - <a href="#batch-update">Batch Update</a>
+- <a href="#batch-updateasync">Batch UpdateAsync</a>
 - <a href="#executing-interceptor">Executing Interceptor</a>
 
 ### Batch Update
@@ -43,6 +44,21 @@ The **Update** IQueryable<T> extension method updates rows matching the query cr
 // UPDATE all users inactive for 2 years
 ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Update(x => new User() { IsSoftDeleted = 1 });
+```
+
+### Batch UpdateAsync
+##### Problem
+You need to update one or millions of records based on a query criteria and an expression asynchronously.
+
+##### Solution
+The **UpdateAsync** IQueryable<T> extension method updates asynchronously rows matching the query criteria with an expression without loading entities in the context.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// UPDATE all users inactive for 2 years
+ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+         .UpdateAsync(x => new User() { IsSoftDeleted = 1 });
 ```
 
 ### Executing Interceptor
