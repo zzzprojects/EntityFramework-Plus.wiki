@@ -106,7 +106,7 @@ Limitations should all be removed by the end of March 2016.
 
 
 ## Requirements
-- EF+ Batch Operations: Full version or Standalone version
+- EF+ Batch Delete: Full version or Standalone version
 - Database Provider: SQL Server, SQL Azure _(More provider will be added in a close future)_
 - Entity Framework Version: EF5, EF6, EFCore
 - Minimum Framework Version: .NET Framework 4
