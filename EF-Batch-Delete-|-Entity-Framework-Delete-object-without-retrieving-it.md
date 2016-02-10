@@ -2,6 +2,7 @@
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
    - <a href="#batch-delete">Batch Delete</a>
+   - <a href="#batch-deleteasync">Batch DeleteAsync</a>
    - <a href="#batch-size">Batch Size</a>
    - <a href="#batch-delay-interval">Batch Delay Interval</a>
    - <a href="#executing-interceptor">Executing Interceptor</a>
@@ -28,6 +29,7 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 
 ## Features
 - <a href="#batch-delete">Batch Delete</a>
+- <a href="#batch-deleteasync">Batch DeleteAsync</a>
 - <a href="#batch-size">Batch Size</a>
 - <a href="#batch-delay-interval">Batch Delay Interval</a>
 - <a href="#executing-interceptor">Executing Interceptor</a>
@@ -50,6 +52,23 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Delete();
 ```
 
+### Batch DeleteAsync
+##### Problem
+You need to delete one or millions of records based on a query criteria asynchronously.
+
+##### Solution
+The **DeleteAsync** IQueryable<T> extension methods deletes asynchronously rows matching the query criteria without loading entities in the context.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// DELETE all users
+ctx.Users.DeleteAsync();
+
+// DELETE all users inactive for 2 years
+ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+         .DeleteAsync();
+```
 ### Batch Size
 ##### Problem
 You need to delete millions of records and need to use a batch size to increase performance.
