@@ -27,8 +27,6 @@ ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
 
 ## Features
 - <a href="#batch-update">Batch Update</a>
-- <a href="#batch-size">Batch Size</a>
-- <a href="#batch-delay-interval">Batch Delay Interval</a>
 - <a href="#executing-interceptor">Executing Interceptor</a>
 
 ### Batch Update
