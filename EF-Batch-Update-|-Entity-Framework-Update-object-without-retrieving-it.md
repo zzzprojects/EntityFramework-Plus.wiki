@@ -2,6 +2,7 @@
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
    - <a href="#batch-update">Batch Update</a>
+   - <a href="#batch-updateasync">Batch UpdateAsync</a>
    - <a href="#executing-interceptor">Executing Interceptor</a>
 - <a href="#limitations">Limitations</a>
 - <a href="#requirements">Requirements</a>
