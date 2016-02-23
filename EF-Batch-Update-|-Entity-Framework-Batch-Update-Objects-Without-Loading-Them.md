@@ -19,11 +19,6 @@ Updating using Entity Framework can be very slow if you need to update hundreds 
 // UPDATE all users inactive for 2 years
 ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
          .Update(x => new User() { IsSoftDeleted = 1 });
-
-// UPDATE using a BatchSize
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
-         .Update(x => new User() { IsSoftDeleted = 1 },
-                 x => x.BatchSize = 1000);
 ```
 
 ## Features
