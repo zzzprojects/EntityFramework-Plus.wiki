@@ -6,6 +6,9 @@ Batch Operations
 - [Batch Delete][batch_delete]
 - [Batch Update][batch_update]
 
+LINQ
+ - [LINQ Dynamic][linq_dynamic]
+
 Query
 
 - [Query Cache][query_cache]
@@ -23,6 +26,8 @@ Query
 
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Batch-Delete-Objects-Without-Loading-Them
 [batch_update]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Update-%7C-Entity-Framework-Batch-Update-Objects-Without-Loading-Them
+
+[linq_dynamic]:https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-LINQ-Dynamic
 
 [query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Cache-%7C-Entity-Framework-Second-Level-Caching
 [query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
