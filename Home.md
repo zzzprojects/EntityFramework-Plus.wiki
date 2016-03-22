@@ -8,6 +8,9 @@ Batch Operations
 - [Batch Delete][batch_delete]
 - [Batch Update][batch_update]
 
+LINQ
+ - [LINQ Dynamic][linq_dynamic]
+
 Query
 
 - [Query Cache][query_cache]
@@ -21,16 +24,13 @@ Query
 
 [PRO License][pro_license]
 
-**Bulk Operations only available with [Entity Framework Extensions](http://www.zzzprojects.com/products/dotnet-development/entity-framework-extensions/)**
-- Bulk SaveChanges
-- Bulk Insert
-- Bulk Update
-- Bulk Delete
-- Bulk Merge
-
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
+
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Batch-Delete-Objects-Without-Loading-Them
 [batch_update]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Update-%7C-Entity-Framework-Batch-Update-Objects-Without-Loading-Them
+
+[linq_dynamic]:https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-LINQ-Dynamic
+
 [query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Cache-%7C-Entity-Framework-Second-Level-Caching
 [query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
 [query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Filter-%7C-Entity-Framework-Dynamic-Instance-and-Global-Filters
