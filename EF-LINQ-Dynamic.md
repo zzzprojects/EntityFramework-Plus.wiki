@@ -20,11 +20,10 @@ All LINQ predicate methods are supported. A string expression which return a Boo
  - LongCount
  - Single
  - SingleOrDefault
-```csharp
-var list = new List<int>() { 1, 2, 3, 4, 5 };
 
-var list2 = list.Where(x => "x > 2");
-var list3 = list.Where(x => "x > y", new { y = 2 });
+```csharp
+var list = ctx.Where(x => "x > 2").ToList();
+var list = ctx.Where(x => "x > y", new { y = 2 }).ToList();
 ```
 
 ## Order && Select
@@ -38,10 +37,8 @@ All LINQ selector and order are supported. Most of them require the â€œDynamicâ€
  - ThenByDynamic
 
 ```csharp
-var list = new List<int>() { 5, 2, 4, 1, 3 };
-
-var list2 = list.SelectDynamic(x => "new { y = x + 1 }");
-var list3 = list.SelectDynamic(x => "new { y = x + 1 }", new { y = 1 });
+var list = ctx.SelectDynamic(x => "new { y = x + 1 }").ToList();
+var list = ctx.SelectDynamic(x => "new { y = x + 1 }", new { y = 1 }).ToList();
 ```
 ```csharp
 var list = new List<int>() { 5, 2, 4, 1, 3 };
@@ -56,8 +53,6 @@ The Execute method is the LINQ Dynamic ultimate methods which let you evaluate a
 - Execute
 - Execute&lt;TResult&gt;
 ```csharp
-var list = new List<int>() { 1, 2, 3, 4, 5 };
-
-var list2 = list.Execute<IEnumerable<int>>("Where(x => x > 2)");
-var list3 = list.Execute("Where(x => x > y).OrderBy(x => x).ToList()", new { y = 2 });
+var list = ctx.Execute<IEnumerable<int>>("Where(x => x > 2)");
+var list3 = ctx.Execute("Where(x => x > y).OrderBy(x => x).ToList()", new { y = 2 });
 ```
