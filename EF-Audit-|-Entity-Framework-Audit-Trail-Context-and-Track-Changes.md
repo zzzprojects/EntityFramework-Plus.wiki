@@ -71,6 +71,32 @@ audit.CreatedBy = "ZZZ Projects"; // Optional
 ctx.SaveChanges(audit);
 ```
 
+_By using a different context_
+```csharp
+public class OracleContext : DbContext
+{
+   // ... context code ...
+}
+
+public class SqlServerContext : DbContext
+{
+   // ... context code ...
+   public DbSet<AuditEntry> AuditEntries { get; set; }
+   public DbSet<AuditEntryProperty> AuditEntryProperties { get; set; }
+}
+
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
+{
+	var sqlServerContext = new SqlServerContext();
+	sqlServerContext.AuditEntries.AddRange(audit.Entries);
+	sqlServerContext.SaveChanges();
+};
+
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+oracleContext.SaveChanges(audit);
+```
+
 _By using custom entity_
 ```csharp
 public class EntityContext : DbContext
