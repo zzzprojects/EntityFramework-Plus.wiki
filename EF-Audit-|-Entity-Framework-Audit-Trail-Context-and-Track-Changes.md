@@ -116,7 +116,7 @@ public class EntityContext : DbContext
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
     // Use a constructor to create your own custom audit entry
     var customAuditEntries = audit.Entries.Select(x => new CustomAuditEntry(x));
-    (context as EntityContext).MyCustomEntries.AddRange(myCustomEntries) };
+    (context as EntityContext).MyCustomEntries.AddRange(customAuditEntries) };
 
 var audit = new Audit();
 audit.CreatedBy = "ZZZ Projects"; // Optional
