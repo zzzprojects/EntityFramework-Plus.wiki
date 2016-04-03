@@ -97,32 +97,52 @@ audit.CreatedBy = "ZZZ Projects"; // Optional
 oracleContext.SaveChanges(audit);
 ```
 
-_By using custom entity_
+_Custom AuditEntry & Database First Approach_
 ```csharp
-public class EntityContext : DbContext
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
 {
-   // ... context code ...
-   public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
-   public DbSet<CustomAuditEntryProperty> CustomAuditEntryProperties { get; set; }
+	var customAuditEntries = audit.Entries.Select(x => Import(x));
+	(context as Entities).AuditEntries.AddRange(customAuditEntries);
+};
 
-   protected override void OnModelCreating(DbModelBuilder modelBuilder)
-   {
-      // ... code ...
-      modelBuilder.Entity<AuditEntry>().HasMany(x => x.Properties)
-                                       .WithRequired(x => x.Parent);
-   }
+using (var ctx = new Entities())
+{
+	Audit audit = new Audit();
+        audit.CreatedBy = "ZZZ Projects"; // Optional
+	ctx.Entity_Basic.Add(new Entity_Basic() {ColumnInt = 2});
+	ctx.SaveChanges(audit);
 }
 
-AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) => {
-    // Use a constructor to create your own custom audit entry
-    var customAuditEntries = audit.Entries.Select(x => new CustomAuditEntry(x));
-    (context as EntityContext).MyCustomEntries.AddRange(customAuditEntries) };
+public AuditEntry Import(Z.EntityFramework.Plus.AuditEntry entry)
+{
+    var customAuditEntry = new AuditEntry
+    {
+        EntitySetName = entry.EntitySetName,
+        EntityTypeName = entry.EntityTypeName,
+        State = (int)entry.State,
+        StateName = entry.StateName,
+        CreatedBy = entry.CreatedBy,
+        CreatedDate = entry.CreatedDate
+    };
 
-var audit = new Audit();
-audit.CreatedBy = "ZZZ Projects"; // Optional
-ctx.SaveChanges(audit);
+    customAuditEntry.AuditEntryProperties = entry.Properties.Select(x => Import(x)).ToList();
+
+    return customAuditEntry;
+}
+
+public AuditEntryProperty Import(Z.EntityFramework.Plus.AuditEntryProperty property)
+{
+    var customAuditEntry = new AuditEntryProperty
+    {
+        RelationName = property.RelationName,
+        PropertyName = property.PropertyName,
+        OldValue = property.OldValueFormatted,
+        NewValue = property.NewValueFormatted
+    };
+
+    return customAuditEntry;
+}
 ```
-
 _Saving automatically by overriding SaveChanges & SaveChangesAsync_
 ```csharp
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
