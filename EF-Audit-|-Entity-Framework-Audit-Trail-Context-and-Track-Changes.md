@@ -107,10 +107,11 @@ AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
 
 using (var ctx = new Entities())
 {
-	Audit audit = new Audit();
-        audit.CreatedBy = "ZZZ Projects"; // Optional
-	ctx.Entity_Basic.Add(new Entity_Basic() {ColumnInt = 2});
-	ctx.SaveChanges(audit);
+    Audit audit = new Audit();
+    audit.CreatedBy = "ZZZ Projects"; // Optional
+
+    ctx.Entity_Basic.Add(new Entity_Basic() {ColumnInt = 2});
+    ctx.SaveChanges(audit);
 }
 
 public AuditEntry Import(Z.EntityFramework.Plus.AuditEntry entry)
