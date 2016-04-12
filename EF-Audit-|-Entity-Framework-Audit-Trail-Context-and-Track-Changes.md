@@ -101,6 +101,7 @@ _Custom AuditEntry & Database First Approach_
 ```csharp
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
 {
+        // ADD "Where(x => x.AuditEntryID != 0)" to re-use same audit instance for multiple SaveChanges
 	var customAuditEntries = audit.Entries.Select(x => Import(x));
 	(context as Entities).AuditEntries.AddRange(customAuditEntries);
 };
