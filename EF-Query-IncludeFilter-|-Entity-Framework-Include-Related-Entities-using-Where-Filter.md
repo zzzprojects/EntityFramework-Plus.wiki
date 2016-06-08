@@ -122,6 +122,7 @@ Entity Framework does already all the job to link related entities to the parent
    - Not supported yet.
 - Entity Framework 5:
    - Will never be supported. Use IncludeOptimized instead to filter collections
+- Cannot be mixed with Include (Include doesn't support projection)
 - Many to Many relation:
    - Not supported yet
 - Relationship:
@@ -147,7 +148,7 @@ ctx.Posts.IncludeFilter(q => q.Comments.Take(1)).ToList();
 
 
 ## Conclusion
-Filtering included related entities is one of the most frequently asked questions in forums. **EF+ Query IncludeFilter** now make it possible without any learning curve required for junior developer to understand what the method does.
+Filtering included related entities is one of the most frequently asked questions in forums. **EF+ Query IncludeFilter** now make it possible without any learning curve required for a junior developer to understand what the method does.
 
 Need help getting started? info@zzzprojects.com
 
