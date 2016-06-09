@@ -7,7 +7,7 @@ Z.EntityFramework.Plus.EF5 | <a href="https://www.nuget.org/packages/Z.EntityFra
 
 ## Standalone Version
 ### EF Core
-Support: EntityFramework.MicrosoftSqlServer 7.0.0-rc1
+Support: Microsoft.EntityFrameworkCore.SqlServer RC2
 
 Version | NuGet
 :------------ | :-------------
