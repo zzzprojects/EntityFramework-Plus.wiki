@@ -91,7 +91,7 @@ When an immediate method is invoked to resolve the query, multiple queries are c
    - Not supported yet
 - Cannot be mixed with Include (Include doesn't support projection)
 - Relationship:
-   - Entities will contain all previously loaded related entities even if they are not returned by the Query. This is a limitation due to how Entity Framework relation functions.
+   - Entities will contain all previously loaded related entities even if the Query does not return them. It’s a limitation due to how Entity Framework relation work.
 
 ``` csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
