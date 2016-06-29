@@ -126,7 +126,8 @@ Entity Framework does already all the job to link related entities to the parent
 - Many to Many relation:
    - Not supported yet
 - Relationship:
-   - Entities will contain all previously loaded related entities even if they are not returned by the Query. This is a limitation due to how Entity Framework relation functions.
+   - Entities will contain all previously loaded related entities even if the Query does not return them. It’s a limitation due to how Entity Framework relation work.
+
 ```chsarp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
