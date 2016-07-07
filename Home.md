@@ -22,8 +22,6 @@ Query
 
 [Audit][audit]
 
-[PRO License][pro_license]
-
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
 
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Batch-Delete-Objects-Without-Loading-Them
@@ -38,4 +36,3 @@ Query
 [query_includefilter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-IncludeFilter-%7C-Entity-Framework-Include-Related-Entities-using-Where-Filter
 [query_includeoptimized]:https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-IncludeOptimized-%7C-Entity-Framework-Filter-Child-Collections-and-Optimize-Include
 [audit]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Audit-%7C-Entity-Framework-Audit-Trail-Context-and-Track-Changes
-[pro_license]:https://github.com/zzzprojects/EntityFramework-Plus/wiki/PRO-License
