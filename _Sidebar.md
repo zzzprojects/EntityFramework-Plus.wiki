@@ -20,8 +20,6 @@ Query
 
 [Audit][audit]
 
-[PRO License][pro_license]
-
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
 
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Batch-Delete-Objects-Without-Loading-Them
