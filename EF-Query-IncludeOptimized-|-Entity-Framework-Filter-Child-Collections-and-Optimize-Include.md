@@ -109,7 +109,7 @@ ctx.Posts.IncludeOptimized(q => q.Comments.Take(1)).ToList();
 ## Requirements
 - EF+ Query IncludeOptimized: Full version or Standalone version
 - Database Provider: All supported
-- Entity Framework Version: EF6
+- Entity Framework Version: EF6, EF5
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
