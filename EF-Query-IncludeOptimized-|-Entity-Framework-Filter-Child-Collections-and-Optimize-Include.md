@@ -69,6 +69,15 @@ var ctx = new EntitiesContext();
 var orders = ctx.Orders.IncludeOptimized(x => x.Items.Where(y => y.IsActive));
 ```
 
+### AllowQueryBatch
+In some scenario, you may want to disable the Query Batch features to execute every query as individual.
+
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+QueryIncludeOptimizedManager.AllowQueryBatch = false;
+```
+
 ## Real Life Scenarios
 - Any supported scenario where you would normally use Include.
 
