@@ -49,7 +49,8 @@ var ctx = new EntitiesContext();
 // LOAD blogs and related active posts and comments.
 var blogs = ctx.Blogs.IncludeFilter(x => x.Posts.Where(y => !y.IsSoftDeleted))
                      .IncludeFilter(x => x.Posts.Where(y => !y.IsSoftDeleted)
-                                         .Comments.Where(z => !z.IsSoftDeleted))
+                                                .Select(y => y.Comments
+                                                              .Where(z => !z.IsSoftDeleted)))
                      .ToList();
 ```
 
