@@ -10,6 +10,7 @@
 - <a href="#audit-auditentry--auditentryproperty">Audit, AuditEntry & AuditEntryProperty</a>
 - <a href="#limitations">Limitations</a>
 - <a href="#requirements">Requirements</a>
+- <a href="#troubleshooting">Troubleshooting</a>
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
@@ -455,6 +456,14 @@ Source Files:
 - Database Provider: All supported
 - Entity Framework Version: EF5, EF6, EF7
 - Minimum Framework Version: .NET Framework 4
+
+## Troubleshooting
+### Why only my key is added when updating my entity?
+This issue often happen for MVC user. They create a new entity through HttpPost values and force the state to "Modified", the context is not aware of the original value and use the current value instead. So every property has the original value == current value and our auditing only log the key since all other values are equals.
+
+We recommend to set the **IgnorePropertyUnchanged **to false to log every property.
+
+Here is an example of this issue: [Issues #8](https://github.com/zzzprojects/EntityFramework-Plus/issues/8#issuecomment-222166610)
 
 ## Conclusion
 Auditing in Entity Framework could not be simpler, there are always some entities in an application where an audit table can be crucial to keep track of what’s happening and you now have access to an easy to use library for these situations.
