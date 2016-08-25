@@ -401,6 +401,22 @@ audit.Configuration.SoftDeleted<ISoftDelete>(x => x.IsDeleted);
 ctx.SaveChanges(audit);
 ```
 
+### Retrieve AuditEntries for specific item
+##### Problem
+You want to retrieve all AuditEntry for a specific item
+
+##### Solution
+You can filter the AuditEntries DbSet using Where method and providing either the item or the key.
+
+```csharp
+using (var ctx = new TestContext())
+{
+    ctx.AuditEntries.Where(item);
+    ctx.AuditEntries.Where<Entity_Basic>(item.ID);
+    ctx.AuditEntries.Where<Entity_Basic>(101);
+}
+```
+
 ## Audit, AuditEntry & AuditEntryProperty
 AuditEntry and AuditEntryProperty can be added in your context to automatically save audit entries using the **AutoSavePreAction** property. Only mapped properties are mapped to your database.
 
