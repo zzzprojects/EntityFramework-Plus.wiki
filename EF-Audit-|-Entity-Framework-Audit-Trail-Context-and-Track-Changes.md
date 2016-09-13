@@ -8,6 +8,7 @@
    - <a href="#property-unchanged">Property Unchanged</a>
    - <a href="#soft-add--soft-delete">Soft Add & Soft Delete</a>
 - <a href="#audit-auditentry--auditentryproperty">Audit, AuditEntry & AuditEntryProperty</a>
+- <a href="#audit-customization">Audit Customization</a>
 - <a href="#limitations">Limitations</a>
 - <a href="#requirements">Requirements</a>
 - <a href="#troubleshooting">Troubleshooting</a>
@@ -461,6 +462,54 @@ Source Files:
  - [Audit.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/Audit.cs)
  - [AuditEntry.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/AuditEntry.cs)
  - [AuditEntryProperty.cs](https://github.com/zzzprojects/EntityFramework-Plus/blob/master/src/Z.EntityFramework.Plus.EF6/Audit/AuditEntryProperty.cs)
+
+## Audit Customization
+### Problem
+You want to customize some fields value like CreatedDate or even more, want to use your own class inheriting from AuditEntry && AuditEntryProperty?
+
+### Solution
+Use AuditEntryFactory && AuditEntryPropertyFactory
+
+##### Customize CreatedDate
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration
+            .AuditEntryFactory = args => 
+			    new AuditEntry() { CreatedDate = DateTime.Now.AddHours(-5) };
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.AuditEntryFactory = args => 
+                       new AuditEntry() {CreatedDate = DateTime.Now.AddHours(-5)};
+ctx.SaveChanges(audit);
+```
+
+##### Custom Class
+```csharp
+// using Z.EntityFramework.Plus; // Don't forget to include this.
+
+// Globally
+AuditManager.DefaultConfiguration
+            .AuditEntryFactory = args => 
+			    new CustomAuditEntry() { IpAdress = address };
+
+AuditManager.DefaultConfiguration
+            .AuditEntryPropertyFactory = args => 
+			    new CustomAuditEntryProperty() { CustomField = value };
+
+// By Instance
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+audit.Configuration.AuditEntryFactory = args => 
+			    new CustomAuditEntry() { IpAdress = address };
+
+audit.Configuration.AuditEntryPropertyFactory = args => 
+			    new CustomAuditEntryProperty() { CustomField = value };
+ctx.SaveChanges(audit);
+```
 
 ## Limitations
 - Entity Framework 7:
