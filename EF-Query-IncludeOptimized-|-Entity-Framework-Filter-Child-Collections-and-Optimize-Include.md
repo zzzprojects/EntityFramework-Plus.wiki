@@ -36,7 +36,7 @@ Transferring 30 times the header information when only once would be enough may 
 // SELECT * FROM DeliveryItems WHERE EXISTS (/* previous query */) AND ...
 
 var orders = ctx.Orders
-                .Where(x => x.OrderId = myOrderID) // 1 orders, 20 columns
+                .Where(x => x.OrderId == myOrderID) // 1 orders, 20 columns
                 .IncludeOptimized(x => x.Items) // 20 items, 10 columns
                 .IncludeOptimized(x => x.DeliveredItems) // 10 items, 10 columns
                 .ToList();
