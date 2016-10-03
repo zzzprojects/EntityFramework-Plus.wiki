@@ -511,6 +511,18 @@ audit.Configuration.AuditEntryPropertyFactory = args =>
 ctx.SaveChanges(audit);
 ```
 
+#### Custom DbSet with AutoSave
+```csharp
+// If you have also customized the DbSet
+public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
+
+// ...
+
+// You must cast the audit entries as the DbSet element type.
+AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
+    (context as EntityContext).CustomAuditEntries.AddRange(audit.Entries.Cast<CustomAuditEntry>);
+```
+
 ## Limitations
 - Entity Framework 7:
    - **DO NOT** support relationship
