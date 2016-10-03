@@ -513,14 +513,20 @@ ctx.SaveChanges(audit);
 
 #### Custom DbSet with AutoSave
 ```csharp
-// If you have also customized the DbSet
-public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
+public class EntityContext : DbContext
+{
+   // ... context code ...
+   public DbSet<CustomAuditEntry> CustomAuditEntries { get; set; }
+   public DbSet<CustomAuditEntryProperty> CustomAuditEntryProperties { get; set; }
+}
 
-// ...
-
-// You must cast the audit entries as the DbSet element type.
 AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
-    (context as EntityContext).CustomAuditEntries.AddRange(audit.Entries.Cast<CustomAuditEntry>);
+    // ADD "Where(x => x.AuditEntryID == 0)" to allow multiple SaveChanges with same Audit
+    (context as EntityContext).CustomAuditEntries.AddRange(audit.Entries.Cast<CustomAuditEntry>());
+
+var audit = new Audit();
+audit.CreatedBy = "ZZZ Projects"; // Optional
+ctx.SaveChanges(audit);
 ```
 
 ## Limitations
