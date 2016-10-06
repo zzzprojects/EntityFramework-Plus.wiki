@@ -63,11 +63,14 @@ public class EntityContext : DbContext
    // ... context code ...
    public DbSet<AuditEntry> AuditEntries { get; set; }
    public DbSet<AuditEntryProperty> AuditEntryProperties { get; set; }
-}
 
-AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
-    // ADD "Where(x => x.AuditEntryID == 0)" to allow multiple SaveChanges with same Audit
-    (context as EntityContext).AuditEntries.AddRange(audit.Entries);
+   static EntityContext()
+   {
+      AuditManager.DefaultConfiguration.AutoSavePreAction = (context, audit) =>
+         // ADD "Where(x => x.AuditEntryID == 0)" to allow multiple SaveChanges with same Audit
+         (context as EntityContext).AuditEntries.AddRange(audit.Entries);
+   }
+}
 
 var audit = new Audit();
 audit.CreatedBy = "ZZZ Projects"; // Optional
