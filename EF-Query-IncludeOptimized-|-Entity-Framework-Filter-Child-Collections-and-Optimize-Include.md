@@ -99,6 +99,7 @@ When an immediate method is invoked to resolve the query, multiple queries are c
 - Many to Many relation:
    - Not supported yet
 - Cannot be mixed with Include (Include doesn't support projection)
+- Cannot be mixed with IncludeFilter
 - Relationship:
    - Entities will contain all previously loaded related entities even if the Query does not return them. It’s a limitation due to how Entity Framework relation work.
 
