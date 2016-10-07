@@ -124,6 +124,7 @@ Entity Framework does already all the job to link related entities to the parent
 - Entity Framework 5:
    - Will never be supported. Use IncludeOptimized instead to filter collections
 - Cannot be mixed with Include (Include doesn't support projection)
+- Cannot be mixed with IncludeOptimized
 - Many to Many relation:
    - Not supported yet
 - Relationship:
