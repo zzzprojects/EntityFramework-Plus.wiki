@@ -119,7 +119,7 @@ var list = q1.Select(x => new { x, p1 }).ToList().Select(x => x.X);
 Entity Framework does already all the job to link related entities to the parent. No future logic is required.
 
 ## Limitations
-- Entity Framework 7:
+- Entity Framework Core:
    - Not supported yet.
 - Entity Framework 5:
    - Will never be supported. Use IncludeOptimized instead to filter collections
