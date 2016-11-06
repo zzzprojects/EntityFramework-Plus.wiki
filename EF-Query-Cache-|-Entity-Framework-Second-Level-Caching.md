@@ -167,8 +167,8 @@ _**The Query Materialized:**_
 The query is materialized by either using "ToList()" method or "Execute()" method for query deferred.
 
 ## Limitations
-- Entity Framework 7:
-   - **DO NOT** support Cache Query Deferred (_May be available when EF7 will be more stable_)
+- Entity Framework Core:
+   - **DO NOT** support Cache Query Deferred (_May be available when EF Core will be more stable_)
 
 ## Requirements
 - EF+ Query Cache: Full version or Standalone version
