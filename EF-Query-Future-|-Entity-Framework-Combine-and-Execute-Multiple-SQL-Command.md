@@ -148,7 +148,7 @@ var postCount = futurePostCount.Value;
 ## Requirements
 - EF+ Query Future: Full version or Standalone version
 - Database Provider: SQL Server 
-- Entity Framework Version: EF5, EF6, EF7
+- Entity Framework Version: EF5, EF6, EF Core
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
