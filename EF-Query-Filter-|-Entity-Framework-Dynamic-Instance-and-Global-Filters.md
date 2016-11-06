@@ -303,7 +303,7 @@ var list = ctx.Posts.Take(20).ToList();
 ## Requirements
 - EF+ Query Filter: Full version or Standalone version
 - Database Provider: All supported
-- Entity Framework Version: EF5, EF6, EF7
+- Entity Framework Version: EF5, EF6, EF Core
 - Minimum Framework Version: .NET Framework 4
 
 ## Conclusion
