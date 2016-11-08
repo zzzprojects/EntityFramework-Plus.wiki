@@ -64,8 +64,8 @@ Query FutureValue delays the execution of the query returning a result.
 var ctx = new EntitiesContext();
 
 // GET the minimum and maximum product prices
-var futureMaxPrice = db.Products.Select(x => x.Prices).Max().FutureValue<int>();
-var futureMinPrice = db.Products.Select(x => x.Prices).Min().FutureValue<int>();
+var futureMaxPrice = db.Products.Select(x => x.Prices).DeferredMax().FutureValue<int>();
+var futureMinPrice = db.Products.Select(x => x.Prices).DeferredMin().FutureValue<int>();
 
 
 // TRIGGER all pending queries
