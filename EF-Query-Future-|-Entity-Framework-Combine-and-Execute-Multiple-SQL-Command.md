@@ -82,7 +82,7 @@ Immediate resolution methods like “Count()” and “FirstOrDefault()” canno
 // Oops! The query is already executed, we canot delay the execution.
 var count = ctx.Customers.Count();
 
-// Oops! All customers will be delayed instead of customer count
+// Oops! All customers will be deferred instead of customer count
 var count = ctx.Customers.Future().Count();
 ```
 
@@ -93,8 +93,8 @@ EF+ Query Deferred has been created to resolve this issue, the resolution is now
 var ctx = new EntitiesContext();
 
 // GET the first active customer and the number of active customers
-var futureFirstCustomer = ctx.Customer.DelayedFirstOrDefault().FutureValue();
-var futureCustomerCount = ctx.Customers.DelayedCount().FutureValue();
+var futureFirstCustomer = ctx.Customer.DeferredFirstOrDefault().FutureValue();
+var futureCustomerCount = ctx.Customers.DeferredCount().FutureValue();
 
 // TRIGGER all pending queries
 Customer firstCustomer = futureFirstCustomer.Value;
@@ -109,7 +109,7 @@ var count = futureCustomerCount.Value;
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-var futureClient = ctx.Clients.DelayedFirst(x => x.ClientID = myClientID)
+var futureClient = ctx.Clients.DeferredFirst(x => x.ClientID = myClientID)
                                  .FutureValue();
 var futureOrders = ctx.Orders.Where(x => x.ClientID = myClientID).Future();
 var futureOrderDetails = ctx.OrderDetails.Where(x => x.ClientID = myClientID).Future();
@@ -126,7 +126,7 @@ var orders = futureOrders.ToList();
 var ctx = new EntitiesContext();
 
 var futurePost = ctx.Posts.OrderBy(x => x.CreatedDate).Take(10).Future()
-var futurePostCount = ctx.Post.DelayedCount().FutureValue();
+var futurePostCount = ctx.Post.DeferredCount().FutureValue();
 
 // ONE database round trip is required
 var post = futurePost.ToList();
