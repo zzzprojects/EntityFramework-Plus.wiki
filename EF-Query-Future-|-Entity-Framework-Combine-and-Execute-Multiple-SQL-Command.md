@@ -11,11 +11,11 @@
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
-Every time an immediate method like “ToList” or “FirstOrDefault” is invoked on a query, a database round trip is made to retrieve data. While most application don’t have performance issues with making multiple round trips, batching multiple queries into one can be critical for some heavy traffic applications for scalability. Major ORM like NHibernate had this feature for a long time but, unfortunately for Entity Framework users, batching queries is only available through third party libraries.
+Every time an immediate method like “ToList” or “FirstOrDefault” is invoked on a query, a database round trip is made to retrieve data. While the most application doesn't have performance issues with making multiple round trips, batching multiple queries into one can be critical for some heavy traffic applications for scalability. Major ORM like NHibernate had this feature for a long time but, unfortunately for Entity Framework users, batching queries is only available through third party libraries.
 
 **EF+ Query Future** opens up all batching future queries features for Entity Framework users.
 
-To batch multiples queries, simply append “Future” or “FutureValue” method to the query. All future queries will be stored in a pending list and when the first future query will require a database round trip, all queries will be resolved in the same sql command.
+To batch multiples queries, simply append “Future” or “FutureValue” method to the query. All future queries will be stored in a pending list, and when the first future query requires a database round trip, all queries will be resolved in the same SQL command.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
@@ -79,14 +79,14 @@ int maxPrice = futureMinPrice.Value;
 Immediate resolution methods like “Count()” and “FirstOrDefault()” cannot use future methods since it executes the query immediately.
 
 ```csharp
-// Oops! The query is already executed, we canot delay the execution.
+// Oops! The query is already executed, we cannot delay the execution.
 var count = ctx.Customers.Count();
 
-// Oops! All customers will be deferred instead of customer count
+// Oops! All customers will be retrieved instead of customer count
 var count = ctx.Customers.Future().Count();
 ```
 
-EF+ Query Deferred has been created to resolve this issue, the resolution is now deferred instead of being immediate which lets you use FutureValue and get the expected result.
+EF+ Query Deferred has been created to resolve this issue. The resolution is now deferred instead of being immediate which lets you use FutureValue and get the expected result.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
