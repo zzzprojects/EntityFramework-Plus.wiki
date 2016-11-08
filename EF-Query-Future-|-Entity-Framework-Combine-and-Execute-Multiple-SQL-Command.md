@@ -44,8 +44,8 @@ Query Future delays the execution of a query returning an IEnumerable.
 var ctx = new EntitiesContext();
 
 // CREATE a pending list of future queries
-var futureCountries = db.Countries.Where(x => x.IsActive).Future();
-var futureStates = db.States.Where(x => x.IsActive).Future();
+var futureCountries = ctx.Countries.Where(x => x.IsActive).Future();
+var futureStates = ctx.States.Where(x => x.IsActive).Future();
 
 // TRIGGER all pending queries in one database round trip
 // SELECT * FROM Country WHERE IsActive = true;
@@ -64,8 +64,8 @@ Query FutureValue delays the execution of the query returning a result.
 var ctx = new EntitiesContext();
 
 // GET the minimum and maximum product prices
-var futureMaxPrice = db.Products.Select(x => x.Prices).DeferredMax().FutureValue<int>();
-var futureMinPrice = db.Products.Select(x => x.Prices).DeferredMin().FutureValue<int>();
+var futureMaxPrice = ctx.Products.Select(x => x.Prices).DeferredMax().FutureValue<int>();
+var futureMinPrice = ctx.Products.Select(x => x.Prices).DeferredMin().FutureValue<int>();
 
 
 // TRIGGER all pending queries
@@ -93,8 +93,8 @@ EF+ Query Deferred has been created to resolve this issue, the resolution is now
 var ctx = new EntitiesContext();
 
 // GET the first active customer and the number of active customers
-var futureFirstCustomer = db.Customer.DelayedFirstOrDefault().FutureValue();
-var futureCustomerCount = db.Customers.DelayedCount().FutureValue();
+var futureFirstCustomer = ctx.Customer.DelayedFirstOrDefault().FutureValue();
+var futureCustomerCount = ctx.Customers.DelayedCount().FutureValue();
 
 // TRIGGER all pending queries
 Customer firstCustomer = futureFirstCustomer.Value;
@@ -109,11 +109,11 @@ var count = futureCustomerCount.Value;
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-var futureClient = db.Clients.DelayedFirst(x => x.ClientID = myClientID)
+var futureClient = ctx.Clients.DelayedFirst(x => x.ClientID = myClientID)
                                  .FutureValue();
-var futureOrders = db.Orders.Where(x => x.ClientID = myClientID).Future();
-var futureOrderDetails = db.OrderDetails.Where(x => x.ClientID = myClientID).Future();
-var futureInvoices = db.Invoices.Where(x => x.ClientID = myClientID).Future();
+var futureOrders = ctx.Orders.Where(x => x.ClientID = myClientID).Future();
+var futureOrderDetails = ctx.OrderDetails.Where(x => x.ClientID = myClientID).Future();
+var futureInvoices = ctx.Invoices.Where(x => x.ClientID = myClientID).Future();
 
 // ONE database round trip is required
 var client = futureClient.Value;
@@ -125,8 +125,8 @@ var orders = futureOrders.ToList();
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-var futurePost = db.Posts.OrderBy(x => x.CreatedDate).Take(10).Future()
-var futurePostCount = db.Post.DelayedCount().FutureValue();
+var futurePost = ctx.Posts.OrderBy(x => x.CreatedDate).Take(10).Future()
+var futurePostCount = ctx.Post.DelayedCount().FutureValue();
 
 // ONE database round trip is required
 var post = futurePost.ToList();
