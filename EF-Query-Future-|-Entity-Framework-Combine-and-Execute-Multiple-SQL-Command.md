@@ -22,8 +22,8 @@ To batch multiples queries, simply append “Future” or “FutureValue” meth
 var ctx = new EntitiesContext();
 
 // CREATE a pending list of future queries
-var futureCountries = db.Countries.Where(x => x.IsActive).Future();
-var futureStates = db.States.Where(x => x.IsActive).Future();
+var futureCountries = ctx.Countries.Where(x => x.IsActive).Future();
+var futureStates = ctx.States.Where(x => x.IsActive).Future();
 
 // TRIGGER all pending queries in one database round trip
 // SELECT * FROM Country WHERE IsActive = true;
