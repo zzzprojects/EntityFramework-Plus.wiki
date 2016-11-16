@@ -300,8 +300,11 @@ var list = ctx.Posts.Take(20).ToList();
    - Doesn't work with Include
    - **DO NOT** support filter by inheritance/interface (Will be supported when EntityFramework team will fix this issue: https://github.com/aspnet/EntityFramework/issues/3736)
 
-### Entity Framework 6 - Limitations
+## Entity Framework 6 - Limitations
 Unfortunately, we are getting some concurrency issue with this feature for EF6. The QueryCacheManager is global to all context, so once a query is resolved, the plan is taked directly from the cache.
+
+### Quick Fix
+You can fix this issue by disabling the QueryCacheManager, however this will impact the performance.
 
 ```csharp
 QueryFilterManager.ForceAlwaysEmptyQueryCacheManager(ctx);
