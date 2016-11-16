@@ -301,7 +301,11 @@ var list = ctx.Posts.Take(20).ToList();
    - **DO NOT** support filter by inheritance/interface (Will be supported when EntityFramework team will fix this issue: https://github.com/aspnet/EntityFramework/issues/3736)
 
 ### Entity Framework 6 - Limitations
-TBD
+Unfortunately, we are getting some concurrency issue with this feature for EF6. The QueryCacheManager is global to all context, so once a query is resolved, the plan is taked directly from the cache.
+
+```csharp
+QueryFilterManager.ForceAlwaysEmptyQueryCacheManager(ctx);
+```
 
 ## Requirements
 - EF+ Query Filter: Full version or Standalone version
