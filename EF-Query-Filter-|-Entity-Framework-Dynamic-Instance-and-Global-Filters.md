@@ -300,6 +300,9 @@ var list = ctx.Posts.Take(20).ToList();
    - Doesn't work with Include
    - **DO NOT** support filter by inheritance/interface (Will be supported when EntityFramework team will fix this issue: https://github.com/aspnet/EntityFramework/issues/3736)
 
+### Entity Framework 6 - Limitations
+TBD
+
 ## Requirements
 - EF+ Query Filter: Full version or Standalone version
 - Database Provider: All supported
