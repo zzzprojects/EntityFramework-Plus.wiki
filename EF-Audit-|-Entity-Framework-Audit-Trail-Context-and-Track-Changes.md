@@ -1,7 +1,7 @@
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
    - <a href="#autosave-audit">AutoSave Audit</a>
-   - <a href="#data-anotations">Data Annotations</a>
+   - <a href="#data-annotations">Data Annotations</a>
    - <a href="#exclude--include-entity">Exclude & Include Entity</a>
    - <a href="#exclude--include-property">Exclude & Include Property</a>
    - <a href="#format-value">Format Value</a>
