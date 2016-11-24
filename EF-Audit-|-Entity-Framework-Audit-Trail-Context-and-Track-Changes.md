@@ -246,6 +246,42 @@ ON DELETE CASCADE
 
 GO
 ```
+
+### Data Annotations
+
+##### Problem
+You want to use DataAnnotations.
+
+##### Solution
+Following DataAnnotations is available:
+- AuditDisplay
+- AuditExclude
+- AuditInclude
+
+However, in order to make them work, you must enable DataAnnotations
+
+**Example Class**
+```cshap
+[AuditInclude]
+[AuditDisplay("MyCustomEntityName")]
+public class EntitySimple : IEntitySimple
+{
+	[AuditDisplay("MyCustomPropertyTable")]
+	public int CompanyId { get; set; }
+	
+	[AuditExclude]
+	public int Column1 { get; set;}
+}
+```
+
+**Example Enable DataAnnotations**
+```cshap
+AuditManager.DefaultConfiguration.Exclude(o => true);
+AuditManager.DefaultConfiguration.IncludeDataAnnotation();
+AuditManager.DefaultConfiguration.DataAnnotationDisplayName();
+```
+
+
 ### Exclude & Include Entity
 
 ##### Problem
