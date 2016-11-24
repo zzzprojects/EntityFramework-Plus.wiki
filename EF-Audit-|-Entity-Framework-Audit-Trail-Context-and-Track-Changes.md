@@ -261,7 +261,7 @@ Following DataAnnotations is available:
 However, in order to make them work, you must enable DataAnnotations
 
 **Example Class**
-```cshap
+```csharp
 [AuditInclude]
 [AuditDisplay("MyCustomEntityName")]
 public class EntitySimple : IEntitySimple
@@ -275,9 +275,8 @@ public class EntitySimple : IEntitySimple
 ```
 
 **Example Enable DataAnnotations**
-```cshap
-AuditManager.DefaultConfiguration.Exclude(o => true);
-AuditManager.DefaultConfiguration.IncludeDataAnnotation();
+```csharp
+AuditManager.DefaultConfiguration.ExcludeDataAnnotation();
 AuditManager.DefaultConfiguration.DataAnnotationDisplayName();
 ```
 
