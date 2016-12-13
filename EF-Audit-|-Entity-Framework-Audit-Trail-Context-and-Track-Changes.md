@@ -576,6 +576,7 @@ However, it will only work with BulkSaveChanges.
 
 Other Bulk Operations (BulkInsert, BulkUpdate, BulkDelete, and BulkMerge) doesn't use the Change Tracker so, there is nothing to track!
 
+_BulkSaveChanges + AutoSave_
 ```csharp
 public class CurrentContext : DbContext
 {
