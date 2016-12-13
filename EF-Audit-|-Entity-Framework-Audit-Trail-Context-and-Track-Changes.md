@@ -10,7 +10,7 @@
    - <a href="#soft-add--soft-delete">Soft Add & Soft Delete</a>
 - <a href="#audit-auditentry--auditentryproperty">Audit, AuditEntry & AuditEntryProperty</a>
 - <a href="#audit-customization">Audit Customization</a>
-- <a href="#audit-customization">Audit + Entity Framework Extensions</a>
+- <a href="#audit--entity-framework-extensions">Audit + Entity Framework Extensions</a>
 - <a href="#limitations">Limitations</a>
 - <a href="#requirements">Requirements</a>
 - <a href="#troubleshooting">Troubleshooting</a>
