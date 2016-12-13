@@ -570,6 +570,11 @@ ctx.SaveChanges(audit);
 ```
 
 ## Audit + Entity Framework Extensions
+If you are using [Entity Framework Extensions](http://entityframework-extensions.net/), is still possible to use the EF+ Audit features.
+
+However, it will only work with BulkSaveChanges.
+
+Other Bulk Operations (BulkInsert, BulkUpdate, BulkDelete, and BulkMerge) doesn't use the Change Tracker so, there is nothing to track!
 
 ```csharp
 public class CurrentContext : DbContext
