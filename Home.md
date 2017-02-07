@@ -22,6 +22,14 @@ Query
 
 [Audit][audit]
 
+## Library Powered By
+
+This library is powered by [Entity Framework Extensions](http://entityframework-extensions.net/)
+
+<a href="http://entityframework-extensions.net/">
+<img src="https://zzzprojects.github.io/images/logo/entityframework-extensions-pub.jpg" alt="Entity Framework Extensions" />
+</a>
+
 [downloads]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/Downloads
 
 [batch_delete]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Batch-Delete-%7C-Entity-Framework-Batch-Delete-Objects-Without-Loading-Them
