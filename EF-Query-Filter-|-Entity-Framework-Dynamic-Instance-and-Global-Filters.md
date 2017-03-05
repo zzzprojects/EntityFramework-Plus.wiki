@@ -15,6 +15,7 @@
    - <a href="#default-ordering">Default Ordering</a>
    - <a href="#include-filtering">Include Filtering</a>
 - <a href="#limitations">Limitations</a>
+- <a href="#entity-framework-6---limitations">EF6 Limitations</a>
 - <a href="#requirements">Requirements</a>
 - <a href="#conclusion">Conclusion</a>
 
