@@ -15,7 +15,6 @@
    - <a href="#default-ordering">Default Ordering</a>
    - <a href="#include-filtering">Include Filtering</a>
 - <a href="#limitations">Limitations</a>
-- <a href="#entity-framework-6---limitations">EF6 Limitations</a>
 - <a href="#requirements">Requirements</a>
 - <a href="#conclusion">Conclusion</a>
 
@@ -301,7 +300,7 @@ var list = ctx.Posts.Take(20).ToList();
    - Doesn't work with Include
    - **DO NOT** support filter by inheritance/interface (Will be supported when EntityFramework team will fix this issue: https://github.com/aspnet/EntityFramework/issues/3736)
 
-## Entity Framework 6 - Limitations
+### Entity Framework 6 - Limitations
 
 Since the QueryCacheManager is global, our library have some limitation with Filter by context (Global Filter doesn't have this issue since it apply the same logic to all query.
 
