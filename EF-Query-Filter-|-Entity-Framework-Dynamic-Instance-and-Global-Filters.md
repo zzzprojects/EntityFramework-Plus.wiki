@@ -302,19 +302,20 @@ var list = ctx.Posts.Take(20).ToList();
 
 ## Entity Framework 6 - Limitations
 
-We will skip the detail, but in short, there is currently an issue with this feature under Entity Framework 6 with filtering by instance.
+Since the QueryCacheManager is global, our library have some limitation with Filter by context (Global Filter doesn't have this issue since it apply the same logic to all query.
 
-People using Global Filter doesn't have this issue since is applied globally (shared between all context)
-We will try to provide more detail soon.
-
-### Quick Fix
-You can fix this issue by disabling the Entity Framework QueryCacheManager. However, this will impact the performance since no query will be cached.
+- LazyLoading only work with GlobalFilter
+- context.Set only work with GlobalFilter (You can use the method SetFiltered instead)
 
 ```csharp
-QueryFilterManager.ForceAlwaysEmptyQueryCacheManager(ctx);
-```
+var ctx = new EntitiesContext();
 
-We are currently looking how to fix it.
+ctx.Filter<Post>(q => q.Where(x => !x.IsSoftDeleted)
+                       .OrderByDescending(x => x.ViewCount));
+
+// SELECT * FROM Post WHERE IsSoftDeleted = false ORDER BY ViewCount
+var list = ctx.SetFiltered<Post>().ToList();
+```
 
 ## Requirements
 - EF+ Query Filter: Full version or Standalone version
