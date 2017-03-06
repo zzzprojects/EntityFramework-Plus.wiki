@@ -89,7 +89,7 @@ Instance filter applies filters to the current context only. The filtering logic
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
 
-this.Filter<Customer>(q => q.Where(x => x.IsActive));
+ctx.Filter<Customer>(q => q.Where(x => x.IsActive));
 
 // SELECT * FROM Customer WHERE IsActive = true
 var list = ctx.Customers.ToList();
