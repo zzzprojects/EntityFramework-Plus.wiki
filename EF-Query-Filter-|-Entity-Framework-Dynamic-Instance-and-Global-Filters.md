@@ -317,6 +317,20 @@ ctx.Filter<Post>(q => q.Where(x => !x.IsSoftDeleted)
 var list = ctx.SetFiltered<Post>().ToList();
 ```
 
+### Entity Framework Core - Limitations
+A 'ForceCast' option has been added to support temporary inheritance, but some LINQ method will not be longer work in combination with ForceCast
+
+```csharp
+QueryFilterManager.ForceCast = true;
+```
+
+Here is a list of known method that doesn't longer work with query filtered with the ForceCast options enabled:
+
+- Aggregate
+- Max
+- Min
+- Sum
+
 ## Requirements
 - EF+ Query Filter: Full version or Standalone version
 - Database Provider: All supported
