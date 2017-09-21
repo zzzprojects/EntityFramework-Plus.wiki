@@ -119,6 +119,7 @@ var list = q1.Select(x => new { x, p1 }).ToList().Select(x => x.X);
 Entity Framework does already all the job to link related entities to the parent. No future logic is required.
 
 ## Limitations
+- DO NOT work with `AsNoTracking`
 - Entity Framework Core:
    - Not supported yet.
 - Entity Framework 5:
