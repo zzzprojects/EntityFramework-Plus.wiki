@@ -94,7 +94,8 @@ When an immediate method is invoked to resolve the query, multiple queries are c
 - The execute method is invoked when it is possible to return only one result like “First()” and “Last()”
 
 ## Limitations
-- Entity Framework 7:
+- DO NOT work with `AsNoTracking`
+- Entity Framework Core:
    - Not supported yet.
 - Many to Many relation:
    - Not supported yet
