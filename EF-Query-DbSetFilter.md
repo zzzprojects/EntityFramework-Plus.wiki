@@ -17,11 +17,11 @@ Global filter is normally preferred in most scenario over instance filter since 
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
-QueryFilterManager.Filter<Customer>(q => q.Where(x => x.IsActive));
+QueryDbSetFilterManager.Filter<Customer>(q => q.Where(x => x.IsActive));
 
 var ctx = new EntitiesContext();
 // TIP: You can also add this line in EntitiesContext constructor instead
-QueryFilterManager.InitilizeGlobalFilter(ctx);
+QueryDbSetFilterManager.InitilizeGlobalFilter(ctx);
 
 // SELECT * FROM Customer WHERE IsActive = true
 var list = ctx.Customers.ToList();
