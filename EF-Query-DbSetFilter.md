@@ -8,6 +8,16 @@ The feature revamp was done in 2016 to support `include` and `LazyLoading` but h
 - DO NOT Support include
 - DO NOT Support lazy loading
 
+## API Rename
+
+To make both features live together, method in `Query DbSetFilter` has been renamed to add prefix with `DbSet` before `Filter`.
+
+| Query Filter | Query DbSetFilter |
+| :----------- | :---------------- |
+| AsNoFilter   | AsNoDbSetFilter
+| Filter       | DbSetFilter |
+| QueryFilterManager | QueryDbSetFilterManager |
+
 ## Example
 
 ### EF+ Query Filter Global
