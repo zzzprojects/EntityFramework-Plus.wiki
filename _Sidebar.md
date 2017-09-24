@@ -13,6 +13,7 @@ Query
 
 - [Query Cache][query_cache]
 - [Query Deferred][query_deferred]
+- [Query DbSetFilter][query_dbsetfilter]
 - [Query Filter][query_filter]
 - [Query Future][query_future]
 - [Query IncludeFilter][query_includefilter]
@@ -29,6 +30,7 @@ Query
 
 [query_cache]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Cache-%7C-Entity-Framework-Second-Level-Caching
 [query_deferred]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Deferred-%7C-Entity-Framework-deferring-immediate-LINQ-query-execution
+[query_dbsetfilter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-DbSetFilter
 [query_filter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Filter-%7C-Entity-Framework-Dynamic-Instance-and-Global-Filters
 [query_future]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-Future-%7C-Entity-Framework-Combine-and-Execute-Multiple-SQL-Command
 [query_includefilter]: https://github.com/zzzprojects/EntityFramework-Plus/wiki/EF-Query-IncludeFilter-%7C-Entity-Framework-Include-Related-Entities-using-Where-Filter
