@@ -302,6 +302,24 @@ var list = ctx.Posts.Take(20).ToList();
 
 ### Entity Framework 6 - Limitations
 
+#### Property Filter
+To some backward compatibility, filtering works already on collection but are not enabled on a property by default.
+
+You must enable the option `AllowPropertyFilter`
+
+```csharp
+QueryFilterManager.AllowPropertyFilter = true;
+
+using (var ctx = new EntityContext())
+{
+    ctx.Filter<Invoice>(q => q.Where(x => !x.IsDeleted));
+    ctx.Filter<InvoiceItem>(q => q.Where(x => !x.IsDeleted));
+
+    var list = ctx.InvoiceItems.Where(x => x.Invoice.Total > 400).Include("Invoice").ToList();
+}
+```
+
+#### Context Filter
 Since the QueryCacheManager is global, our library have some limitation with Filter by context (Global Filter doesn't have this issue since it apply the same logic to all query.
 
 - LazyLoading only work with GlobalFilter
