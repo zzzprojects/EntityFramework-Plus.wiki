@@ -285,7 +285,7 @@ _In this example, All active comments are included for every post._
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 var ctx = new EntitiesContext();
-ctx.Filter<Post>(q => q.IncludeQuery(x => x.Comments.Where(y => y.IsActive));
+ctx.Filter<Post>(q => q.Include(x => x.Comments.Where(y => y.IsActive));
 
 // Load all active comments related to post loaded
 var list = ctx.Posts.Take(20).ToList();
