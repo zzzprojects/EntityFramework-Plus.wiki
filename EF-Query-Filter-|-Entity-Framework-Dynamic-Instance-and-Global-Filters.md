@@ -145,13 +145,13 @@ var ctx = new EntitiesContext();
 ctx.Filter<IAnimal>(MyEnum.EnumValue, q => q.Where(x => x.IsDomestic))
 
 // DISABLE filter only for class inheriting from BaseDog
-ctx.Filter<BaseDog>(MyEnum.EnumValue).Disable();
+ctx.Filter(MyEnum.EnumValue).Disable();
 
 // SELECT * FROM Dog
 var dogs = ctx.Dogs.ToList();
 
 // ENABLE filter
-ctx.Filter<BaseDog>(MyEnum.EnumValue).Enable();
+ctx.Filter(MyEnum.EnumValue).Enable();
 
 // SELECT * FROM Dog WHERE IsDomestic = true
 var dogs = ctx.Dogs.ToList();
