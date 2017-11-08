@@ -335,6 +335,8 @@ ctx.Filter<Post>(q => q.Where(x => !x.IsSoftDeleted)
 var list = ctx.SetFiltered<Post>().ToList();
 ```
 
+For this kind of scenario, we recommend using instead: [EntityFramework.DynamicFilters](https://github.com/zzzprojects/EntityFramework.DynamicFilters).
+
 ### Entity Framework Core - Limitations
 A 'ForceCast' option has been added to support temporary inheritance, but some LINQ method will not be longer work in combination with ForceCast
 
