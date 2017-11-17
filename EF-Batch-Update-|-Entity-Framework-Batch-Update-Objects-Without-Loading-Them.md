@@ -17,7 +17,8 @@ Updating using Entity Framework can be very slow if you need to update hundreds 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 // UPDATE all users inactive for 2 years
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Update(x => new User() { IsSoftDeleted = 1 });
 ```
 
