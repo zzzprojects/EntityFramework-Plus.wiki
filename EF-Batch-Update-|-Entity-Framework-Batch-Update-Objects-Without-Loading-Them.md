@@ -38,7 +38,7 @@ The **Update** IQueryable<T> extension method updates rows matching the query cr
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 // UPDATE all users inactive for 2 years
-var date = DateTime.Now.AddYears(
+var date = DateTime.Now.AddYears(-2);
 ctx.Users.Where(x => x.LastLoginDate < date)
          .Update(x => new User() { IsSoftDeleted = 1 });
 ```
@@ -54,7 +54,7 @@ The **UpdateAsync** IQueryable<T> extension method updates asynchronously rows m
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 // UPDATE all users inactive for 2 years
-var date = DateTime.Now.AddYears(
+var date = DateTime.Now.AddYears(-2);
 ctx.Users.Where(x => x.LastLoginDate < date)
          .UpdateAsync(x => new User() { IsSoftDeleted = 1 });
 ```
@@ -70,7 +70,7 @@ The **Executing** property intercepts the DbCommand with an action before being 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 string commandText
-var date = DateTime.Now.AddYears(
+var date = DateTime.Now.AddYears(-2);
 ctx.Users.Where(x => x.LastLoginDate < date)
          .Update(x => new User() { IsSoftDeleted = 1 },
                  x => { x.Executing = command => commandText = command.CommandText; });
