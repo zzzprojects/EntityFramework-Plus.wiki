@@ -19,11 +19,13 @@ Deleting using Entity Framework can be very slow if you need to delete hundreds 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 // DELETE all users inactive for 2 years
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete();
 
 // DELETE using a BatchSize
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete(x => x.BatchSize = 1000);
 ```
 
@@ -48,7 +50,8 @@ The **Delete** IQueryable<T> extension methods deletes rows matching the query c
 ctx.Users.Delete();
 
 // DELETE all users inactive for 2 years
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete();
 ```
 
@@ -66,7 +69,8 @@ The **DeleteAsync** IQueryable<T> extension methods deletes asynchronously rows 
 ctx.Users.DeleteAsync();
 
 // DELETE all users inactive for 2 years
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .DeleteAsync();
 ```
 ### Batch Size
@@ -79,8 +83,8 @@ The **BatchSize** property sets the amount of rows to delete in a single batch.
 
 ```csharp
 // using Z.EntityFramework.Plus; // Don't forget to include this.
-
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete(x => x.BatchSize = 1000);
 ```
 
@@ -96,7 +100,8 @@ The **BatchDelayInterval** property sets the amount of time (in milliseconds) to
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 // Pause 2 seconds between every batch
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete(x => x.BatchDelayInterval = 2000);
 ```
 
@@ -111,7 +116,8 @@ The **Executing** property intercepts the DbCommand with an action before being 
 // using Z.EntityFramework.Plus; // Don't forget to include this.
 
 string commandText
-ctx.Users.Where(x => x.LastLoginDate < DateTime.Now.AddYears(-2))
+var date = DateTime.Now.AddYears(-2);
+ctx.Users.Where(x => x.LastLoginDate < date)
          .Delete(x => { x.Executing = command => commandText = command.CommandText; });
 ```
 
